@@ -747,3 +747,5 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
   .split-grid { grid-template-columns: 1fr; gap: 32px; }
   .split-photo { max-width: 520px; }
 }
+/* Contact headshot: cut-out photo centred on a light teal disc */
+.portrait.face { background: #d8e8e4; object-position: center; filter: none; }
