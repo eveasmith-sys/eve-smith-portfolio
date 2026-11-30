@@ -747,3 +747,7 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
   .split-grid { grid-template-columns: 1fr; gap: 32px; }
   .split-photo { max-width: 520px; }
 }
+/* Contact headshot: square photo to the left of "Let's talk" */
+.contact-block:has(.portrait.square) { grid-template-columns: auto 1fr; gap: 56px; }
+.portrait.square { order: -1; width: 300px; border-radius: var(--r); box-shadow: var(--shadow); filter: none; }
+@media (max-width: 720px) { .portrait.square { width: 200px; } }
