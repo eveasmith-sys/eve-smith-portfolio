@@ -17,255 +17,74 @@
 <meta property="og:image:alt" content="Eve Smith – Cognitive and Clinical Neuroscience graduate">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eveasmith-sys.github.io/eve-smith-portfolio/images/preview.jpg">
-<meta name="theme-color" content="#2f6f6a">
+<meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #1d2330;
-    --muted: #5b6474;
-    --paper: #faf8f4;
-    --card: #ffffff;
-    --accent: #2f6f6a;
-    --accent-soft: #dcebe8;
-    --line: #e4e0d8;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: "Inter", system-ui, sans-serif;
-    color: var(--ink);
-    background: var(--paper);
-    line-height: 1.6;
-  }
-  a { color: var(--accent); }
-  header.hero {
-    padding: 96px 24px 72px;
-    background: linear-gradient(160deg, var(--accent-soft), var(--paper) 70%);
-    border-bottom: 1px solid var(--line);
-  }
-  header.hero.small { padding: 40px 24px 48px; }
-  .wrap { max-width: 920px; margin: 0 auto; }
-  .wrap.wide { max-width: 1180px; }
-  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0; }
-  h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
-  header.hero.small h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
-  .back { display: table; margin-bottom: 28px; font-weight: 500; text-decoration: none; }
-  .back:hover { text-decoration: underline; }
-  .tagline { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 16px 0 28px; }
-  .links a {
-    display: inline-block; margin: 0 10px 10px 0; padding: 10px 18px;
-    border-radius: 999px; border: 1px solid var(--accent); color: var(--accent);
-    text-decoration: none; font-weight: 500;
-  }
-  .links a.primary { background: var(--accent); color: #fff; }
-  section { padding: 64px 24px; }
-  section + section { border-top: 1px solid var(--line); }
-  h2 { font-size: 1.8rem; margin-bottom: 24px; }
-  .subhead {
-    font-family: "Inter", system-ui, sans-serif; font-size: 0.85rem; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
-    margin: 32px 0 14px;
-  }
-  .subhead.first { margin-top: 0; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 24px 26px; margin-bottom: 18px;
-  }
-  .card h3 { font-size: 1.2rem; }
-  .card.feature { border-color: var(--accent); border-width: 2px; }
-  .card .more { display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: none; }
-  .card .more:hover { text-decoration: underline; }
-  .board {
-    display: grid; gap: 18px;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .board .card { margin-bottom: 0; display: flex; flex-direction: column; }
-  .board .card p { margin: 0 0 6px; }
-  .board .card .more { margin-top: auto; padding-top: 12px; }
-  .tags { display: flex; gap: 8px; margin-bottom: 12px; }
-  .tag {
-    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
-  }
-  .tag.pin { background: var(--accent); color: #fff; }
-  .date { color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
-  @media (max-width: 900px) { .board { grid-template-columns: repeat(2, 1fr); } }
-  .meta { color: var(--muted); font-size: 0.92rem; margin: 4px 0 10px; }
-  .label {
-    display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
-  }
-  ul { padding-left: 20px; margin: 8px 0 0; }
-  li { margin-bottom: 6px; }
-  .facts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 0; }
-  .facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-  .facts dt { color: var(--muted); font-size: 0.85rem; }
-  .facts dd { margin: 2px 0 0; font-weight: 600; }
-  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-  .skills span {
-    background: var(--accent-soft); color: var(--accent);
-    padding: 6px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 500;
-  }
-  .placeholder { color: var(--muted); font-style: italic; }
-  .contact { display: flex; align-items: stretch; gap: 32px; padding: 28px; }
-  .contact-text { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-  .contact h3 { font-size: 1.6rem; line-height: 1; margin: 0 0 12px; }
-  .contact p { margin: 0 0 18px; color: var(--muted); }
-  .contact .links a { margin-bottom: 0; }
-  .contact .meta { margin: 16px 0 0; overflow-wrap: anywhere; }
-  .photo { width: 200px; height: 200px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 4px solid var(--accent-soft); }
-  .grad-feature { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; align-items: center; }
-  .quote { margin: 8px 0 22px; padding-left: 18px; border-left: 3px solid var(--accent); }
-  .quote p { font-size: 1.05rem; margin: 0 0 12px; }
-  .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-  .zoom img { display: block; width: 100%; height: auto; border-radius: 14px; }
-  .gallery { display: grid; gap: 18px; margin: 8px 0 18px; }
-  .gallery.three { grid-template-columns: repeat(3, 1fr); }
-  .gallery.three .zoom img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
-  .gallery.two { grid-template-columns: repeat(2, 1fr); }
-  .gallery.two .zoom img { aspect-ratio: 3 / 2; object-fit: cover; object-position: center 40%; }
-  .photo-item { margin: 0; }
-  .photo-item figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
-  .lightbox { position: fixed; inset: 0; background: rgba(20, 24, 32, 0.9); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 10; cursor: zoom-out; }
-  .lightbox[hidden] { display: none; }
-  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
-  .lightbox .close { position: absolute; top: 12px; right: 18px; font-size: 2.4rem; color: #fff; background: none; border: 0; cursor: pointer; }
-  .chart { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin: 28px 0 0; }
-  .chart figcaption strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.2rem; font-weight: 600; }
-  .chart figcaption span { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 14px 0 6px; font-size: 0.88rem; color: var(--ink); }
-  .legend span { display: inline-flex; align-items: center; gap: 8px; }
-  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
-  .dot.before, .mark.before { background: #b07a35; }
-  .dot.after, .mark.after { background: #0a8a7a; }
-  .dot.hollow, .mark.hollow { background: var(--card); border: 2px solid #0a8a7a; }
-  .group { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 18px 0 2px; }
-  .plot .row { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; min-height: 44px; }
-  .rlabel { font-size: 0.9rem; line-height: 1.3; }
-  .rlabel small { display: block; color: var(--muted); font-size: 0.78rem; }
-  .rval { font-size: 0.88rem; font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
-  .rval b { color: var(--muted); font-weight: 600; }
-  .track { position: relative; height: 32px; background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; }
-  .track .link { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: #c9c4ba; }
-  .track .whisker { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: #0a8a7a; border-radius: 1px; }
-  .track .ref { position: absolute; top: -6px; bottom: -6px; border-left: 1.5px dashed var(--muted); }
-  .mark { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card); cursor: pointer; }
-  .mark:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .mark::after { content: ""; position: absolute; inset: -8px; }
-  .row.axis { min-height: 24px; }
-  .row.axis .track { height: 20px; background: none; }
-  .tick { position: absolute; transform: translateX(-50%); font-size: 0.78rem; color: var(--muted); }
-  .datatable { margin-top: 14px; font-size: 0.88rem; }
-  .datatable summary { cursor: pointer; color: var(--accent); font-weight: 500; }
-  .datatable table { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
-  .datatable th, .datatable td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-  .chart-tip { position: absolute; z-index: 20; max-width: 260px; background: var(--ink); color: #fff; font-size: 0.82rem; line-height: 1.4; padding: 8px 10px; border-radius: 8px; pointer-events: none; }
-  .page-loader { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 100; opacity: 0; pointer-events: none; box-shadow: 0 0 8px rgba(47, 111, 106, 0.5); }
-  .is-leaving .page-loader { opacity: 1; animation: page-load 3s cubic-bezier(0.1, 0.7, 0.3, 1) forwards; }
-  @keyframes page-load { from { width: 0; } to { width: 85%; } }
-  @media (prefers-reduced-motion: reduce) { .is-leaving .page-loader { animation: none; width: 85%; } }
-  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(250, 248, 244, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  .topbar-inner { max-width: 968px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; height: 56px; }
-  .brand { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.15rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
-  .topbar nav { display: flex; gap: 4px; }
-  .topbar nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; padding: 6px 12px; border-radius: 999px; }
-  .topbar nav a:hover { color: var(--accent); background: var(--accent-soft); }
-  .topbar nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
-  .intro-mobile { display: none; }
-  section[id], #board { scroll-margin-top: 64px; }
-  footer { padding: 32px 24px; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
-  @media (max-width: 600px) {
-    header.hero { padding: 64px 20px 48px; }
-    header.hero.small { padding: 32px 20px 40px; }
-    section { padding: 48px 20px; }
-    .card { padding: 20px; }
-    .board { grid-template-columns: 1fr; }
-    .topbar-inner { padding: 0 16px; height: 52px; gap: 8px; }
-    .brand { font-size: 1.05rem; }
-    .topbar nav { gap: 0; }
-    .topbar nav a { padding: 6px 7px; font-size: 0.86rem; }
-    .intro-mobile { display: block; margin: -12px 0 24px; font-size: 1rem; }
-    header.hero { padding-top: 40px; }
-    .grad-feature { grid-template-columns: 1fr; gap: 20px; }
-    .gallery.three, .gallery.two { grid-template-columns: 1fr; }
-    .chart { padding: 18px 16px; }
-    .plot .row { grid-template-columns: 96px 1fr 48px; gap: 8px; }
-    .rlabel { font-size: 0.8rem; }
-    .rval { font-size: 0.8rem; }
-    .datatable { overflow-x: auto; }
-    .contact { flex-direction: column; text-align: center; gap: 18px; padding: 20px; }
-    .photo { width: 100%; max-width: 240px; height: auto; aspect-ratio: 1 / 1; align-self: center; }
-    .contact .links a { margin: 0 4px 8px; }
-  }
-</style>
-<script>
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (a.target === '_blank' || a.hasAttribute('download')) return;
-    var url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
-    document.documentElement.classList.add('is-leaving');
-  });
-  window.addEventListener('pageshow', function () { document.documentElement.classList.remove('is-leaving'); });
-</script>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
+<script src="assets/site.js" defer></script>
 </head>
-<body>
+<body id="top">
 <div class="page-loader" aria-hidden="true"></div>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="index.html">Eve Smith</a>
-    <nav aria-label="Main"><a href="index.html">Home</a><a href="cv.html" aria-current="page">CV</a><a href="index.html#board">Research</a><a href="index.html#contact">Contact</a></nav>
+    <a class="brand" href="index.html" aria-label="Eve Smith, home"><svg class="monogram" viewBox="0 0 48 48" aria-hidden="true"><circle class="m-bg" cx="24" cy="24" r="24"/><text class="m-txt" x="22.6" y="31.4" text-anchor="middle" font-size="21.5">Es</text><circle class="m-dot" cx="35.6" cy="30.2" r="2.7"/></svg><span class="brand-name">Eve Smith</span></a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="cv.html" aria-current="page">CV</a><a href="index.html#board">Research</a><a href="index.html#contact">Contact</a><button type="button" class="theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></nav>
   </div>
 </header>
 
-<header class="hero small">
+<main>
+<header class="case-hero cv-hero">
   <div class="wrap">
-    <h1>Curriculum vitae</h1>
-    <p class="tagline">Eve Smith · BSc Cognitive and Clinical Neuroscience (2:1) · East London</p>
-    <nav class="links">
-      <a href="#research">Research</a>
-      <a href="#work">Work</a>
-      <a href="#education">Education</a>
-      <a href="#skills">Skills</a>
-      <a class="primary" href="eve-smith-cv.pdf" download>Download CV (PDF)</a>
-      <a href="index.html#contact">Get in touch</a>
+    <p class="eyebrow">Eve Smith · BSc Cognitive and Clinical Neuroscience (2:1) · East London</p>
+    <h1>Curriculum <em>vitae</em></h1>
+    <div class="btns" style="margin-top:32px">
+      <a class="btn primary" href="eve-smith-cv.pdf" download>Download CV (PDF)</a>
+      <a class="btn" href="index.html#contact">Get in touch</a>
+    </div>
+    <nav class="cv-jump" aria-label="CV sections">
+      <a class="ulink" href="#research"><span>01</span>Research</a>
+      <a class="ulink" href="#work"><span>02</span>Work</a>
+      <a class="ulink" href="#education"><span>03</span>Education</a>
+      <a class="ulink" href="#skills"><span>04</span>Skills</a>
     </nav>
   </div>
 </header>
 
-<section id="research">
-  <div class="wrap">
-    <h2>Research</h2>
+<section id="research" class="cv-sec-wrap">
+  <div class="wrap cv-sec">
+    <header class="reveal"><span class="sec-num">01</span><h2>Research</h2></header>
+    <div class="cv-body">
     <div>
-      <div class="card feature">
+      <div class="entry feature reveal">
         <span class="label">Dissertation</span>
         <h3>Trust Calibration and Automation Bias in AI-Assisted Neuroimaging Decisions</h3>
         <p class="meta">University of Westminster · Supervisor: Dr Karen Bunday · Sep 2025 – 2026</p>
-        <ul>
+        <ul class="prose-links">
           <li>Built a between-subjects experiment in Gorilla (N = 112; AI, human and no-advice groups) on trust, error detection and accuracy with neuroimaging-style advice.</li>
           <li>Python (NumPy) for stimuli and data processing; GEE models in Jamovi.</li>
           <li>GDPR-compliant data handling and anonymised participant records.</li>
         </ul>
-        <a class="more" href="dissertation.html">Read more &rarr;</a>
+        <a class="arrow-link" href="dissertation.html">Read the case study <span>&rarr;</span></a>
       </div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>Data Science Capstone: Emotion Regulation and Emotional Self-Efficacy in Sport and Daily Life</h3>
         <p class="meta">University of Westminster · Data Science Applications in Psychology · 2025</p>
-        <ul>
+        <ul class="prose-links">
           <li>Cleaned and analysed secondary survey data (N = 931) in Jamovi using hierarchical regression, moderation analyses and paired-samples t-tests.</li>
           <li>Found that unhelpful regulation strategies were the strongest predictor of negative feelings in both sport and daily life.</li>
           <li>Linked poster: <em>Does Emotional Self-Efficacy Predict Negative Affect During Stress?</em></li>
         </ul>
-        <a class="more" href="emotion-research.html">Read more &rarr;</a>
+        <a class="arrow-link" href="emotion-research.html">Read the case study <span>&rarr;</span></a>
       </div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>Posters and presentations</h3>
         <p class="meta">University of Westminster · 2024 – 2025</p>
-        <ul>
+        <ul class="prose-links">
           <li><a href="emotion-research.html"><strong>Does Emotional Self-Efficacy Predict Negative Affect During Stress?</strong></a>, poster, Data Science Module Poster Conference (Nov 2025)</li>
           <li><a href="poster.html"><strong>Neural and Attentional Mechanisms of Trust Calibration When Evaluating Advice from AI Versus Human Agents</strong></a>, grant proposal poster (Nov 2025)</li>
           <li><strong>Does Task Difficulty and Frustration Impact Error Rates?</strong>, lead presenter (Mar 2025)</li>
@@ -274,16 +93,19 @@
       </div>
     </div>
   </div>
+  </div>
 </section>
 
-<section id="work">
-  <div class="wrap">
-    <h2>Work</h2>
+
+<section id="work" class="cv-sec-wrap">
+  <div class="wrap cv-sec">
+    <header class="reveal"><span class="sec-num">02</span><h2>Work</h2></header>
+    <div class="cv-body">
     <div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>Personal Assistant to CEO and HR Administration</h3>
         <p class="meta">PureSeoul Ltd · Aug 2022 – Jun 2025</p>
-        <ul>
+        <ul class="prose-links">
           <li>Supported HR administration and helped set up the company's HR and recruitment processes as the business scaled.</li>
           <li>Ran full-cycle recruitment: screened thousands of applications, interviewed around 100 candidates and hired about 10 staff, and helped train a dedicated HR hire to take over.</li>
           <li>Researched UK employment law; drafted and updated company policies and handbook.</li>
@@ -291,40 +113,40 @@
           <li>Led a six-month office build-out and moved the company onto BrightHR.</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>Caregiver (Batten disease)</h3>
         <p class="meta">Private · About 6 months, 2023</p>
-        <ul>
+        <ul class="prose-links">
           <li>Cared for a teenager with Batten disease, a progressive neurodegenerative condition.</li>
           <li>Adapted communication as the condition affected cognition and behaviour.</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>English Tutor</h3>
         <p class="meta">Preply and independent · Oct 2025 – present</p>
-        <ul>
+        <ul class="prose-links">
           <li>One-to-one online tutoring in confidence and spoken fluency, including IELTS speaking preparation.</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>Digital Content and Public Engagement</h3>
         <p class="meta">Xiaohongshu (RED) · Sep 2024 – present</p>
-        <ul>
+        <ul class="prose-links">
           <li>Bilingual educational, lifestyle and sports content: 5.4k followers, 70,000+ engagements.</li>
           <li>Institutional collaborations with the Chinese University of Hong Kong.</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>Grade 4 Referee</h3>
         <p class="meta">Volleyball England · Aug 2026 – present</p>
-        <ul>
+        <ul class="prose-links">
           <li>Officiate matches, applying the rules fairly and making quick decisions under pressure.</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>Leadership and coaching</h3>
         <p class="meta">Sport and community</p>
-        <ul>
+        <ul class="prose-links">
           <li>Treasurer and Captain, University Badminton Women's First Team</li>
           <li>Social Secretary, University of Westminster Volleyball Club</li>
           <li>Founder and Organiser, Women's Group, Schlime Volleyball Club</li>
@@ -333,39 +155,42 @@
       </div>
     </div>
   </div>
+  </div>
 </section>
 
-<section id="education">
-  <div class="wrap">
-    <h2>Education</h2>
+
+<section id="education" class="cv-sec-wrap">
+  <div class="wrap cv-sec">
+    <header class="reveal"><span class="sec-num">03</span><h2>Education</h2></header>
+    <div class="cv-body">
     <div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>BSc (Hons) Cognitive and Clinical Neuroscience</h3>
         <p class="meta">University of Westminster · BPS-accredited · 2:1 · Sep 2022 – Aug 2026</p>
-        <ul>
+        <ul class="prose-links">
           <li><strong>Key modules:</strong> Cognitive Disorders; Neuropharmacology; Systems Neuroscience; Brain and Cognition; Advanced Research Techniques; Cognitive and Clinical Research Methods; Data Science Applications in Psychology</li>
           <li><strong>Research training:</strong> EEG, MEG, fMRI, TMS, tDCS and eye-tracking; experimental design, ethics, preregistration and statistical reporting</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>International Summer School</h3>
         <p class="meta">Chinese University of Hong Kong · Jun – Aug 2025</p>
-        <ul>
+        <ul class="prose-links">
           <li>Traditional Chinese Medicine; Film Directors.</li>
           <li>Funded by the Turing Scheme through the University of Westminster.</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>A levels and BTEC</h3>
         <p class="meta">Leyton Sixth Form College · Sep 2020 – Jun 2022</p>
-        <ul>
+        <ul class="prose-links">
           <li>A level Biology, A level Psychology, BTEC Sport and Exercise Science (Distinction*)</li>
         </ul>
       </div>
-      <div class="card">
+      <div class="entry reveal">
         <h3>Awards</h3>
         <p class="meta">Academic and community</p>
-        <ul>
+        <ul class="prose-links">
           <li>Westminster Award (2024)</li>
           <li>Turing Scheme funding for CUHK Summer School (2025)</li>
           <li>Jack Petchey Award (2017)</li>
@@ -374,11 +199,14 @@
       </div>
     </div>
   </div>
+  </div>
 </section>
 
-<section id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
+
+<section id="skills" class="cv-sec-wrap">
+  <div class="wrap cv-sec">
+    <header class="reveal"><span class="sec-num">04</span><h2>Skills</h2></header>
+    <div class="cv-body">
     <p class="subhead first">Research</p>
     <div class="skills">
       <span>Experimental design</span>
@@ -407,9 +235,21 @@
       <span>Mandarin (HSK 2)</span>
     </div>
   </div>
+  </div>
 </section>
+</main>
 
-<footer>&copy; 2026 Eve Smith · <a href="index.html">Home</a></footer>
-
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <a class="brand" href="index.html" aria-label="Eve Smith, home"><svg class="monogram" viewBox="0 0 48 48" aria-hidden="true"><circle class="m-bg" cx="24" cy="24" r="24"/><text class="m-txt" x="22.6" y="31.4" text-anchor="middle" font-size="21.5">Es</text><circle class="m-dot" cx="35.6" cy="30.2" r="2.7"/></svg><span>Eve Smith</span></a>
+    <span>&copy; 2026 Eve Smith · London</span>
+    <div class="foot-links">
+      <a class="ulink" href="cv.html">CV</a>
+      <a class="ulink" href="mailto:miss.e.smith2004@gmail.com">Email</a>
+      <a class="ulink" href="https://www.linkedin.com/in/eve-smith-273a201a0/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="ulink" href="#top">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

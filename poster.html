@@ -17,276 +17,155 @@
 <meta property="og:image:alt" content="Eve Smith – Cognitive and Clinical Neuroscience graduate">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://eveasmith-sys.github.io/eve-smith-portfolio/images/preview.jpg">
-<meta name="theme-color" content="#2f6f6a">
+<meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #1d2330;
-    --muted: #5b6474;
-    --paper: #faf8f4;
-    --card: #ffffff;
-    --accent: #2f6f6a;
-    --accent-soft: #dcebe8;
-    --line: #e4e0d8;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: "Inter", system-ui, sans-serif;
-    color: var(--ink);
-    background: var(--paper);
-    line-height: 1.6;
-  }
-  a { color: var(--accent); }
-  header.hero {
-    padding: 96px 24px 72px;
-    background: linear-gradient(160deg, var(--accent-soft), var(--paper) 70%);
-    border-bottom: 1px solid var(--line);
-  }
-  header.hero.small { padding: 40px 24px 48px; }
-  .wrap { max-width: 920px; margin: 0 auto; }
-  .wrap.wide { max-width: 1180px; }
-  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0; }
-  h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
-  header.hero.small h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
-  .back { display: table; margin-bottom: 28px; font-weight: 500; text-decoration: none; }
-  .back:hover { text-decoration: underline; }
-  .tagline { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 16px 0 28px; }
-  .links a {
-    display: inline-block; margin: 0 10px 10px 0; padding: 10px 18px;
-    border-radius: 999px; border: 1px solid var(--accent); color: var(--accent);
-    text-decoration: none; font-weight: 500;
-  }
-  .links a.primary { background: var(--accent); color: #fff; }
-  section { padding: 64px 24px; }
-  section + section { border-top: 1px solid var(--line); }
-  h2 { font-size: 1.8rem; margin-bottom: 24px; }
-  .subhead {
-    font-family: "Inter", system-ui, sans-serif; font-size: 0.85rem; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
-    margin: 32px 0 14px;
-  }
-  .subhead.first { margin-top: 0; }
-  .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 24px 26px; margin-bottom: 18px;
-  }
-  .card h3 { font-size: 1.2rem; }
-  .card.feature { border-color: var(--accent); border-width: 2px; }
-  .card .more { display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: none; }
-  .card .more:hover { text-decoration: underline; }
-  .board {
-    display: grid; gap: 18px;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .board .card { margin-bottom: 0; display: flex; flex-direction: column; }
-  .board .card p { margin: 0 0 6px; }
-  .board .card .more { margin-top: auto; padding-top: 12px; }
-  .tags { display: flex; gap: 8px; margin-bottom: 12px; }
-  .tag {
-    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
-  }
-  .tag.pin { background: var(--accent); color: #fff; }
-  .date { color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
-  @media (max-width: 900px) { .board { grid-template-columns: repeat(2, 1fr); } }
-  .meta { color: var(--muted); font-size: 0.92rem; margin: 4px 0 10px; }
-  .label {
-    display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
-  }
-  ul { padding-left: 20px; margin: 8px 0 0; }
-  li { margin-bottom: 6px; }
-  .facts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 0; }
-  .facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-  .facts dt { color: var(--muted); font-size: 0.85rem; }
-  .facts dd { margin: 2px 0 0; font-weight: 600; }
-  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-  .skills span {
-    background: var(--accent-soft); color: var(--accent);
-    padding: 6px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 500;
-  }
-  .placeholder { color: var(--muted); font-style: italic; }
-  .contact { display: flex; align-items: stretch; gap: 32px; padding: 28px; }
-  .contact-text { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
-  .contact h3 { font-size: 1.6rem; line-height: 1; margin: 0 0 12px; }
-  .contact p { margin: 0 0 18px; color: var(--muted); }
-  .contact .links a { margin-bottom: 0; }
-  .contact .meta { margin: 16px 0 0; overflow-wrap: anywhere; }
-  .photo { width: 200px; height: 200px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 4px solid var(--accent-soft); }
-  .grad-feature { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; align-items: center; }
-  .quote { margin: 8px 0 22px; padding-left: 18px; border-left: 3px solid var(--accent); }
-  .quote p { font-size: 1.05rem; margin: 0 0 12px; }
-  .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-  .zoom img { display: block; width: 100%; height: auto; border-radius: 14px; }
-  .gallery { display: grid; gap: 18px; margin: 8px 0 18px; }
-  .gallery.three { grid-template-columns: repeat(3, 1fr); }
-  .gallery.three .zoom img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
-  .gallery.two { grid-template-columns: repeat(2, 1fr); }
-  .gallery.two .zoom img { aspect-ratio: 3 / 2; object-fit: cover; object-position: center 40%; }
-  .photo-item { margin: 0; }
-  .photo-item figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
-  .lightbox { position: fixed; inset: 0; background: rgba(20, 24, 32, 0.9); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 10; cursor: zoom-out; }
-  .lightbox[hidden] { display: none; }
-  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
-  .lightbox .close { position: absolute; top: 12px; right: 18px; font-size: 2.4rem; color: #fff; background: none; border: 0; cursor: pointer; }
-  .chart { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin: 28px 0 0; }
-  .chart figcaption strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.2rem; font-weight: 600; }
-  .chart figcaption span { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 14px 0 6px; font-size: 0.88rem; color: var(--ink); }
-  .legend span { display: inline-flex; align-items: center; gap: 8px; }
-  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
-  .dot.before, .mark.before { background: #b07a35; }
-  .dot.after, .mark.after { background: #0a8a7a; }
-  .dot.hollow, .mark.hollow { background: var(--card); border: 2px solid #0a8a7a; }
-  .group { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 18px 0 2px; }
-  .plot .row { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; min-height: 44px; }
-  .rlabel { font-size: 0.9rem; line-height: 1.3; }
-  .rlabel small { display: block; color: var(--muted); font-size: 0.78rem; }
-  .rval { font-size: 0.88rem; font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
-  .rval b { color: var(--muted); font-weight: 600; }
-  .track { position: relative; height: 32px; background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; }
-  .track .link { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: #c9c4ba; }
-  .track .whisker { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: #0a8a7a; border-radius: 1px; }
-  .track .ref { position: absolute; top: -6px; bottom: -6px; border-left: 1.5px dashed var(--muted); }
-  .mark { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card); cursor: pointer; }
-  .mark:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .mark::after { content: ""; position: absolute; inset: -8px; }
-  .row.axis { min-height: 24px; }
-  .row.axis .track { height: 20px; background: none; }
-  .tick { position: absolute; transform: translateX(-50%); font-size: 0.78rem; color: var(--muted); }
-  .datatable { margin-top: 14px; font-size: 0.88rem; }
-  .datatable summary { cursor: pointer; color: var(--accent); font-weight: 500; }
-  .datatable table { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
-  .datatable th, .datatable td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-  .chart-tip { position: absolute; z-index: 20; max-width: 260px; background: var(--ink); color: #fff; font-size: 0.82rem; line-height: 1.4; padding: 8px 10px; border-radius: 8px; pointer-events: none; }
-  .page-loader { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 100; opacity: 0; pointer-events: none; box-shadow: 0 0 8px rgba(47, 111, 106, 0.5); }
-  .is-leaving .page-loader { opacity: 1; animation: page-load 3s cubic-bezier(0.1, 0.7, 0.3, 1) forwards; }
-  @keyframes page-load { from { width: 0; } to { width: 85%; } }
-  @media (prefers-reduced-motion: reduce) { .is-leaving .page-loader { animation: none; width: 85%; } }
-  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(250, 248, 244, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  .topbar-inner { max-width: 968px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; height: 56px; }
-  .brand { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.15rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
-  .topbar nav { display: flex; gap: 4px; }
-  .topbar nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; padding: 6px 12px; border-radius: 999px; }
-  .topbar nav a:hover { color: var(--accent); background: var(--accent-soft); }
-  .topbar nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
-  .intro-mobile { display: none; }
-  section[id], #board { scroll-margin-top: 64px; }
-  footer { padding: 32px 24px; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
-  @media (max-width: 600px) {
-    header.hero { padding: 64px 20px 48px; }
-    header.hero.small { padding: 32px 20px 40px; }
-    section { padding: 48px 20px; }
-    .card { padding: 20px; }
-    .board { grid-template-columns: 1fr; }
-    .topbar-inner { padding: 0 16px; height: 52px; gap: 8px; }
-    .brand { font-size: 1.05rem; }
-    .topbar nav { gap: 0; }
-    .topbar nav a { padding: 6px 7px; font-size: 0.86rem; }
-    .intro-mobile { display: block; margin: -12px 0 24px; font-size: 1rem; }
-    header.hero { padding-top: 40px; }
-    .grad-feature { grid-template-columns: 1fr; gap: 20px; }
-    .gallery.three, .gallery.two { grid-template-columns: 1fr; }
-    .chart { padding: 18px 16px; }
-    .plot .row { grid-template-columns: 96px 1fr 48px; gap: 8px; }
-    .rlabel { font-size: 0.8rem; }
-    .rval { font-size: 0.8rem; }
-    .datatable { overflow-x: auto; }
-    .contact { flex-direction: column; text-align: center; gap: 18px; padding: 20px; }
-    .photo { width: 100%; max-width: 240px; height: auto; aspect-ratio: 1 / 1; align-self: center; }
-    .contact .links a { margin: 0 4px 8px; }
-  }
-</style>
-<script>
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (a.target === '_blank' || a.hasAttribute('download')) return;
-    var url = new URL(a.href, location.href);
-    if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
-    document.documentElement.classList.add('is-leaving');
-  });
-  window.addEventListener('pageshow', function () { document.documentElement.classList.remove('is-leaving'); });
-</script>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
+<script src="assets/site.js" defer></script>
 </head>
-<body>
+<body id="top">
 <div class="page-loader" aria-hidden="true"></div>
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="index.html">Eve Smith</a>
-    <nav aria-label="Main"><a href="index.html">Home</a><a href="cv.html">CV</a><a href="index.html#board" aria-current="page">Research</a><a href="index.html#contact">Contact</a></nav>
+    <a class="brand" href="index.html" aria-label="Eve Smith, home"><svg class="monogram" viewBox="0 0 48 48" aria-hidden="true"><circle class="m-bg" cx="24" cy="24" r="24"/><text class="m-txt" x="22.6" y="31.4" text-anchor="middle" font-size="21.5">Es</text><circle class="m-dot" cx="35.6" cy="30.2" r="2.7"/></svg><span class="brand-name">Eve Smith</span></a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="cv.html">CV</a><a href="index.html#board" aria-current="page">Research</a><a href="index.html#contact">Contact</a><button type="button" class="theme-toggle" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></nav>
   </div>
 </header>
 
-<header class="hero small">
+<main>
+<header class="case-hero">
   <div class="wrap">
-    <p class="label">Grant proposal poster · Advanced Research Techniques module · Nov 2025</p>
-    <h1>Neural and Attentional Mechanisms of Trust Calibration When Evaluating Advice from AI Versus Human Agents</h1>
-    <p class="tagline">University of Westminster · Presented at the ART Module Poster Conference</p>
-  </div>
-</header>
-
-<section>
-  <div class="wrap">
-    <dl class="facts">
+    <a class="back" href="index.html#board">&larr; All work</a>
+    <p class="eyebrow">Grant proposal poster · Advanced Research Techniques module · Nov 2025</p>
+    <h1>Neural and attentional mechanisms of trust calibration when evaluating advice from <em>AI versus human</em> agents</h1>
+    <dl class="case-meta">
+      <div><dt>Where</dt><dd>University of Westminster</dd></div>
+      <div><dt>Presented at</dt><dd>ART Module Poster Conference</dd></div>
       <div><dt>Type</dt><dd>Grant proposal</dd></div>
       <div><dt>Methods</dt><dd>fMRI and eye-tracking</dd></div>
-      <div><dt>Planned sample</dt><dd>40 healthy adults</dd></div>
-      <div><dt>Regions of interest</dt><dd>dACC, dlPFC, TPJ</dd></div>
     </dl>
   </div>
-</section>
+</header>
 
-<section>
+<figure class="case-cover reveal">
+  <div class="frame"><img src="images/cover-grant.jpg" alt="Me with my grant proposal poster" width="800" height="450" style="object-position:center 30%"></div>
+  <figcaption>Presenting the poster at the ART Module Poster Conference.</figcaption>
+</figure>
+
+<section class="case-section">
   <div class="wrap">
-    <h2>The idea</h2>
-    <p>People increasingly rely on AI, and when they trust an automated system too much they can stop checking it and accept its mistakes. This is known as automation bias. We know a lot about the behaviour, but very little about what happens in the brain when people weigh advice from AI compared with advice from another person.</p>
-    <p><strong>Research question:</strong> does AI advice engage the brain's systems for uncertainty monitoring (dACC), cognitive control (dlPFC) and social cognition (TPJ) differently from human advice? And can eye-tracking patterns predict how well someone calibrates their trust?</p>
+    <div class="stats reveal">
+      <div class="stat"><span class="n">40</span><p>healthy, MRI-safe adults in the planned sample</p></div>
+      <div class="stat"><span class="n">80<small>%</small></span><p>approximate power for a typical region-of-interest fMRI study</p></div>
+      <div class="stat"><span class="n accent">3</span><p>regions of interest: dACC, dlPFC and TPJ</p></div>
+      <div class="stat"><span class="n">2</span><p>methods combined: fMRI and eye-tracking</p></div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>Proposed study</h2>
-    <ul>
-      <li><strong>Task:</strong> participants make a judgement in the MRI scanner, receive correct or incorrect advice labelled as AI or human, rate their confidence, then keep or change their answer.</li>
-      <li><strong>Participants:</strong> 40 healthy, MRI-safe adults aged 18 to 45, screened for neurological and psychiatric history, giving about 80% power for a typical region-of-interest fMRI study.</li>
-      <li><strong>Eye-tracking:</strong> an MRI-compatible eye-tracker records fixation duration and gaze switching on the advice cues.</li>
-      <li><strong>Analysis:</strong> a GLM contrasting AI and human advice events in the dACC, dlPFC and TPJ, with behavioural trust calibration and eye-tracking measures correlated against neural activation.</li>
-    </ul>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">01</span><p class="eyebrow plain">The question</p></aside>
+    <div class="case-body prose reveal">
+      <h2>The idea</h2>
+      <p>People increasingly rely on AI, and when they trust an automated system too much they can stop checking it and accept its mistakes. This is known as automation bias. We know a lot about the behaviour, but very little about what happens in the brain when people weigh advice from AI compared with advice from another person.</p>
+      <div class="callout"><strong>Research question</strong>Does AI advice engage the brain's systems for uncertainty monitoring (dACC), cognitive control (dlPFC) and social cognition (TPJ) differently from human advice? And can eye-tracking patterns predict how well someone calibrates their trust?</div>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>Expected results and impact</h2>
-    <p>I predicted that AI advice would increase dACC activity, with longer fixations on AI cues and fewer gaze switches, leading to more acceptance of incorrect advice. Human advice was expected to engage TPJ and mPFC, with more balanced gaze and better trust calibration.</p>
-    <p>Mapping these mechanisms could help design AI decision-support tools that encourage well-calibrated trust and reduce errors in high-stakes settings such as healthcare. This proposal later fed into the questions I explored in <a href="dissertation.html">my dissertation</a>.</p>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">02</span><p class="eyebrow plain">Method</p></aside>
+    <div class="case-body prose reveal">
+      <h2>Proposed study</h2>
+      <ol class="flow" aria-label="Trial sequence in the scanner">
+        <li><strong>Judge</strong>Make a judgement in the MRI scanner</li>
+        <li class="hl"><strong>Advice</strong>Correct or incorrect, labelled AI or human</li>
+        <li><strong>Rate</strong>Rate confidence</li>
+        <li><strong>Decide</strong>Keep or change the answer</li>
+      </ol>
+      <ul>
+        <li><strong>Task:</strong> participants make a judgement in the MRI scanner, receive correct or incorrect advice labelled as AI or human, rate their confidence, then keep or change their answer.</li>
+        <li><strong>Participants:</strong> 40 healthy, MRI-safe adults aged 18 to 45, screened for neurological and psychiatric history, giving about 80% power for a typical region-of-interest fMRI study.</li>
+        <li><strong>Eye-tracking:</strong> an MRI-compatible eye-tracker records fixation duration and gaze switching on the advice cues.</li>
+        <li><strong>Analysis:</strong> a GLM contrasting AI and human advice events in the dACC, dlPFC and TPJ, with behavioural trust calibration and eye-tracking measures correlated against neural activation.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>The poster</h2>
-    <p><a href="poster-ai-trust.jpg" target="_blank" rel="noopener"><img src="poster-ai-trust.jpg" alt="Grant proposal poster: Neural and Attentional Mechanisms of Trust Calibration When Evaluating Advice from AI Versus Human Agents" style="width:100%;height:auto;border:1px solid var(--line);border-radius:14px;display:block"></a></p>
-    <p class="meta">Click the poster to open it full size.</p>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">03</span><p class="eyebrow plain">Expected findings</p></aside>
+    <div class="case-body prose">
+      <h2 class="reveal">Expected results and impact</h2>
+      <p class="reveal">I predicted that AI advice would increase dACC activity, with longer fixations on AI cues and fewer gaze switches, leading to more acceptance of incorrect advice. Human advice was expected to engage TPJ and mPFC, with more balanced gaze and better trust calibration.</p>
+      <figure class="chart reveal" aria-labelledby="pt">
+        <figcaption id="pt"><strong>Predicted differences</strong><span>What the proposal expected to see for each kind of advice</span></figcaption>
+        <div class="compare">
+          <div class="c-head"></div><div class="c-head ai">AI advice</div><div class="c-head hu">Human advice</div>
+          <div class="c-row">Brain</div><div>More dACC activity</div><div>More TPJ and mPFC activity</div>
+          <div class="c-row">Gaze</div><div>Longer fixations on AI cues, fewer gaze switches</div><div>More balanced gaze</div>
+          <div class="c-row">Behaviour</div><div>More acceptance of incorrect advice</div><div>Better trust calibration</div>
+        </div>
+      </figure>
+      <blockquote class="pullquote reveal">Mapping these mechanisms could help design AI decision-support tools that encourage well-calibrated trust.<cite>Why it matters</cite></blockquote>
+      <p class="reveal">Mapping these mechanisms could help design AI decision-support tools that encourage well-calibrated trust and reduce errors in high-stakes settings such as healthcare. This proposal later fed into the questions I explored in <a href="dissertation.html">my dissertation</a>.</p>
+    </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <nav class="links">
-      <a class="primary" href="cv.html">View my CV</a>
-      <a href="index.html#contact">Get in touch</a>
-    </nav>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">04</span><p class="eyebrow plain">The poster</p></aside>
+    <div class="case-body reveal">
+      <h2>The poster</h2>
+      <button type="button" class="poster-frame" aria-label="Open the poster full size"><img src="poster-ai-trust.jpg" alt="Grant proposal poster: Neural and Attentional Mechanisms of Trust Calibration When Evaluating Advice from AI Versus Human Agents" loading="lazy"></button>
+      <p class="meta">Click the poster to open it full size.</p>
+    </div>
   </div>
 </section>
 
-<footer>&copy; 2026 Eve Smith</footer>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">05</span><p class="eyebrow plain">What I learned</p></aside>
+    <div class="case-body prose reveal">
+      <h2>What I took from it</h2>
+      <p class="placeholder">A few sentences on what this project taught you, for example about designing an fMRI study, writing a grant proposal or presenting at a poster conference.</p>
+    </div>
+  </div>
+</section>
 
+<section class="case-section">
+  <div class="wrap">
+    <a class="next-case" href="emotion-research.html"><div><small>Next case study</small><span class="t">Does emotional self-efficacy predict how we feel under stress?</span></div><span class="go" aria-hidden="true">&rarr;</span></a>
+    <div class="btns"><a class="btn primary" href="cv.html">View my CV</a><a class="btn" href="index.html#contact">Get in touch</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <a class="brand" href="index.html" aria-label="Eve Smith, home"><svg class="monogram" viewBox="0 0 48 48" aria-hidden="true"><circle class="m-bg" cx="24" cy="24" r="24"/><text class="m-txt" x="22.6" y="31.4" text-anchor="middle" font-size="21.5">Es</text><circle class="m-dot" cx="35.6" cy="30.2" r="2.7"/></svg><span>Eve Smith</span></a>
+    <span>&copy; 2026 Eve Smith · London</span>
+    <div class="foot-links">
+      <a class="ulink" href="cv.html">CV</a>
+      <a class="ulink" href="mailto:miss.e.smith2004@gmail.com">Email</a>
+      <a class="ulink" href="https://www.linkedin.com/in/eve-smith-273a201a0/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="ulink" href="#top">Back to top &uarr;</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="close" aria-label="Close">&times;</button>
+  <img alt="">
+</div>
 </body>
 </html>
