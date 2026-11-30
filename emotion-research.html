@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotion Research – Eve Smith</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d2330;
+    --muted: #5b6474;
+    --paper: #faf8f4;
+    --card: #ffffff;
+    --accent: #2f6f6a;
+    --accent-soft: #dcebe8;
+    --line: #e4e0d8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+  header.hero {
+    padding: 96px 24px 72px;
+    background: linear-gradient(160deg, var(--accent-soft), var(--paper) 70%);
+    border-bottom: 1px solid var(--line);
+  }
+  header.hero.small { padding: 40px 24px 48px; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .wrap.wide { max-width: 1180px; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+  header.hero.small h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+  .back { display: table; margin-bottom: 28px; font-weight: 500; text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  .tagline { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 16px 0 28px; }
+  .links a {
+    display: inline-block; margin: 0 10px 10px 0; padding: 10px 18px;
+    border-radius: 999px; border: 1px solid var(--accent); color: var(--accent);
+    text-decoration: none; font-weight: 500;
+  }
+  .links a.primary { background: var(--accent); color: #fff; }
+  section { padding: 64px 24px; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-size: 1.8rem; margin-bottom: 24px; }
+  .subhead {
+    font-family: "Inter", system-ui, sans-serif; font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+    margin: 32px 0 14px;
+  }
+  .subhead.first { margin-top: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px 26px; margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.2rem; }
+  .card.feature { border-color: var(--accent); border-width: 2px; }
+  .card .more { display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: none; }
+  .card .more:hover { text-decoration: underline; }
+  .board {
+    display: grid; gap: 18px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .board .card { margin-bottom: 0; display: flex; flex-direction: column; }
+  .board .card p { margin: 0 0 6px; }
+  .board .card .more { margin-top: auto; padding-top: 12px; }
+  .tags { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tag {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  }
+  .tag.pin { background: var(--accent); color: #fff; }
+  .date { color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
+  @media (max-width: 900px) { .board { grid-template-columns: repeat(2, 1fr); } }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 4px 0 10px; }
+  .label {
+    display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  ul { padding-left: 20px; margin: 8px 0 0; }
+  li { margin-bottom: 6px; }
+  .facts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 0; }
+  .facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .facts dt { color: var(--muted); font-size: 0.85rem; }
+  .facts dd { margin: 2px 0 0; font-weight: 600; }
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skills span {
+    background: var(--accent-soft); color: var(--accent);
+    padding: 6px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 500;
+  }
+  .placeholder { color: var(--muted); font-style: italic; }
+  .contact { display: flex; align-items: stretch; gap: 32px; padding: 28px; }
+  .contact-text { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .contact h3 { font-size: 1.6rem; line-height: 1; margin: 0 0 12px; }
+  .contact p { margin: 0 0 18px; color: var(--muted); }
+  .contact .links a { margin-bottom: 0; }
+  .contact .meta { margin: 16px 0 0; overflow-wrap: anywhere; }
+  .photo { width: 200px; height: 200px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 4px solid var(--accent-soft); }
+  .grad-feature { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; align-items: center; }
+  .quote { margin: 8px 0 22px; padding-left: 18px; border-left: 3px solid var(--accent); }
+  .quote p { font-size: 1.05rem; margin: 0 0 12px; }
+  .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .zoom img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .gallery { display: grid; gap: 18px; margin: 8px 0 18px; }
+  .gallery.three { grid-template-columns: repeat(3, 1fr); }
+  .gallery.three .zoom img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
+  .gallery.two { grid-template-columns: repeat(2, 1fr); }
+  .gallery.two .zoom img { aspect-ratio: 3 / 2; object-fit: cover; object-position: center 40%; }
+  .photo-item { margin: 0; }
+  .photo-item figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+  .lightbox { position: fixed; inset: 0; background: rgba(20, 24, 32, 0.9); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 10; cursor: zoom-out; }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  .lightbox .close { position: absolute; top: 12px; right: 18px; font-size: 2.4rem; color: #fff; background: none; border: 0; cursor: pointer; }
+  footer { padding: 32px 24px; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+  @media (max-width: 600px) {
+    header.hero { padding: 64px 20px 48px; }
+    header.hero.small { padding: 32px 20px 40px; }
+    section { padding: 48px 20px; }
+    .card { padding: 20px; }
+    .board { grid-template-columns: 1fr; }
+    .grad-feature { grid-template-columns: 1fr; gap: 20px; }
+    .gallery.three, .gallery.two { grid-template-columns: 1fr; }
+    .contact { flex-direction: column; text-align: center; gap: 18px; padding: 20px; }
+    .photo { width: 100%; max-width: 240px; height: auto; aspect-ratio: 1 / 1; align-self: center; }
+    .contact .links a { margin: 0 4px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero small">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; Back to home</a>
+    <p class="label">Poster and capstone report · Data Science Applications in Psychology · 2025</p>
+    <h1>Does Emotional Self-Efficacy Predict How We Feel Under Stress?</h1>
+    <p class="tagline">University of Westminster · Poster presented at the Data Science Module Poster Conference, November 2025</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt>Dataset</dt><dd>Survey of 931 adults</dd></div>
+      <div><dt>Contexts</dt><dd>Sport and daily life</dd></div>
+      <div><dt>Analysis</dt><dd>Regression in Jamovi</dd></div>
+      <div><dt>Outputs</dt><dd>Poster and report</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The question</h2>
+    <p>Emotional self-efficacy is how confident someone is that they can understand and manage their own emotions. People who feel more in control of their emotions tend to cope better with stress, but it is less clear whether that confidence actually changes how they feel in the moment, or how it works alongside the strategies they use to cope.</p>
+    <p>For this module I worked with a large secondary survey dataset in which adults described a recent sports competition and a recent stressful everyday event. They rated how they felt, how they would ideally have liked to feel, which regulation strategies they used, and how confident they were in managing their emotions.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The poster</h2>
+    <p><strong>Do people who believe they can control their emotions actually feel less bad during stress?</strong></p>
+    <ul>
+      <li>I cleaned the dataset from 931 rows to 331 complete, in-range responses, removing one extreme outlier.</li>
+      <li>I built a composite negative affect score from participants' ratings of emotions such as anxiety, sadness and guilt, following the PANAS definition.</li>
+      <li>A simple linear regression showed that higher emotional self-efficacy significantly predicted lower negative affect (&beta; = &minus;0.137, p = .012).</li>
+      <li>The effect was small, explaining 1.9% of the variance, which is in line with similar research in non-clinical samples.</li>
+    </ul>
+    <p>I also checked the model's assumptions with residual plots and discussed the limits of self-report and cross-sectional data.</p>
+    <p><button type="button" class="zoom" aria-label="Open the poster full size"><img src="poster-self-efficacy.jpg" alt="Poster: Does Emotional Self-Efficacy Predict Negative Affect During Stress?" style="border:1px solid var(--line)"></button></p>
+    <p class="meta">Click the poster to open it full size.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The capstone report</h2>
+    <p><strong>Emotion Regulation Strategies and Emotional Self-Efficacy in Sport and Daily Life: Associations with Recent and Ideal Affect</strong></p>
+    <p>The report widened the question to compare helpful (adaptive) and unhelpful (maladaptive) regulation strategies across sport and everyday life, using hierarchical regression, moderation analyses and paired-samples t-tests.</p>
+    <ul>
+      <li><strong>Unhelpful strategies mattered most.</strong> Strategies such as dwelling on the problem were the strongest predictor of negative feelings in both sport and daily life.</li>
+      <li><strong>Helpful strategies had weaker effects.</strong> Their link with positive feelings was smaller and less consistent, possibly because they take more effort and time to work.</li>
+      <li><strong>Confidence helped, but didn't buffer.</strong> Emotional self-efficacy was linked directly to how people felt in several models, but it did not reduce the impact of unhelpful strategies.</li>
+      <li><strong>A gap between real and ideal.</strong> In both contexts, people felt less positive and more negative than they wanted to.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What I took from it</h2>
+    <p>This project was my most hands-on experience of working with messy real-world data: deciding how to clean it, building composite scores, choosing the right models and being honest about small effect sizes. It also connects to my wider interest in how people's beliefs about themselves shape the way they think, feel and make decisions.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <nav class="links">
+      <a class="primary" href="cv.html">View my CV</a>
+      <a href="index.html#contact">Get in touch</a>
+    </nav>
+  </div>
+</section>
+
+<footer>&copy; 2026 Eve Smith</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="close" aria-label="Close">&times;</button>
+  <img alt="">
+</div>
+<script>
+  (function () {
+    var box = document.getElementById('lightbox');
+    var big = box.querySelector('img');
+    document.querySelectorAll('.zoom').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var img = btn.querySelector('img');
+        big.src = img.src; big.alt = img.alt; box.hidden = false;
+      });
+    });
+    function close() { box.hidden = true; big.src = ''; }
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+</body>
+</html>
