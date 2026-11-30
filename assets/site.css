@@ -734,8 +734,16 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
 .story-img.doc.wide { align-items: center; padding: 8% 9%; }
 .story-img.doc.wide img { border-radius: 3px; }
 .story:hover .story-img.doc img { transform: translateY(-4px); }
-/* Portrait cover photo (grant poster page) */
-.case-cover.tall { max-width: 704px; }
-.case-cover.tall .frame { aspect-ratio: 1 / 1; }
-.case-cover.tall img { object-position: center bottom; }
-@media (max-width: 720px) { .case-cover.tall .frame { aspect-ratio: 4 / 5; } }
+/* Feature-style header: headline beside a portrait photo (grant poster page) */
+.case-hero.split .wrap { max-width: 1180px; }
+.split-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 64px; align-items: end; }
+.case-hero.split h1 { font-size: clamp(2.2rem, 4vw, 3.6rem); max-width: none; }
+.case-hero.split .case-meta { grid-template-columns: repeat(2, 1fr); }
+.split-photo { margin: 0; }
+.split-photo .frame { border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 5; background: var(--paper-2); }
+.split-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; filter: var(--grade); }
+.split-photo figcaption { font-size: .82rem; color: var(--muted); margin-top: 10px; }
+@media (max-width: 900px) {
+  .split-grid { grid-template-columns: 1fr; gap: 32px; }
+  .split-photo { max-width: 520px; }
+}
