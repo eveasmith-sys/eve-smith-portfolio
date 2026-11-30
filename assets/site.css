@@ -751,3 +751,9 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
 .contact-block:has(.portrait.square) { grid-template-columns: auto 1fr; gap: 56px; }
 .portrait.square { order: -1; width: 300px; border-radius: var(--r); box-shadow: var(--shadow); filter: none; }
 @media (max-width: 720px) { .portrait.square { width: 200px; } }
+/* Intro photo: plain rounded rectangle (no arch); on phones the name comes first */
+.hero-photo.intro.cutout, .hero-photo.intro.cutout::before { border-radius: 18px; }
+@media (max-width: 720px) {
+  .hero-photo.intro { order: 2; max-width: 100%; justify-self: stretch; margin: 8px 0 0; aspect-ratio: 4 / 3; }
+  .hero-photo.intro.cutout img { padding: 8% 18% 0; }
+}
