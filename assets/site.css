@@ -757,3 +757,9 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
   .hero-photo.intro { order: 2; max-width: 100%; justify-self: stretch; margin: 8px 0 0; aspect-ratio: 4 / 3; }
   .hero-photo.intro.cutout img { padding: 8% 18% 0; }
 }
+/* Contact block on phones: one column, photo above the text */
+@media (max-width: 720px) {
+  .contact-block:has(.portrait.square) { grid-template-columns: 1fr; gap: 28px; }
+  .portrait.square { width: 180px; }
+  .contact-block .btns { flex-wrap: wrap; }
+}
