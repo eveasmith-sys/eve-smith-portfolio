@@ -117,6 +117,40 @@
   .lightbox[hidden] { display: none; }
   .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
   .lightbox .close { position: absolute; top: 12px; right: 18px; font-size: 2.4rem; color: #fff; background: none; border: 0; cursor: pointer; }
+  .chart { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 26px; margin: 28px 0 0; }
+  .chart figcaption strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.2rem; font-weight: 600; }
+  .chart figcaption span { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; margin: 14px 0 6px; font-size: 0.88rem; color: var(--ink); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+  .dot.before, .mark.before { background: #b07a35; }
+  .dot.after, .mark.after { background: #0a8a7a; }
+  .dot.hollow, .mark.hollow { background: var(--card); border: 2px solid #0a8a7a; }
+  .group { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 18px 0 2px; }
+  .plot .row { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 12px; min-height: 44px; }
+  .rlabel { font-size: 0.9rem; line-height: 1.3; }
+  .rlabel small { display: block; color: var(--muted); font-size: 0.78rem; }
+  .rval { font-size: 0.88rem; font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
+  .rval b { color: var(--muted); font-weight: 600; }
+  .track { position: relative; height: 32px; background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat; }
+  .track .link { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: #c9c4ba; }
+  .track .whisker { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: #0a8a7a; border-radius: 1px; }
+  .track .ref { position: absolute; top: -6px; bottom: -6px; border-left: 1.5px dashed var(--muted); }
+  .mark { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card); cursor: pointer; }
+  .mark:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .mark::after { content: ""; position: absolute; inset: -8px; }
+  .row.axis { min-height: 24px; }
+  .row.axis .track { height: 20px; background: none; }
+  .tick { position: absolute; transform: translateX(-50%); font-size: 0.78rem; color: var(--muted); }
+  .datatable { margin-top: 14px; font-size: 0.88rem; }
+  .datatable summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+  .datatable table { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  .datatable th, .datatable td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .chart-tip { position: absolute; z-index: 20; max-width: 260px; background: var(--ink); color: #fff; font-size: 0.82rem; line-height: 1.4; padding: 8px 10px; border-radius: 8px; pointer-events: none; }
+  .page-loader { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 100; opacity: 0; pointer-events: none; box-shadow: 0 0 8px rgba(47, 111, 106, 0.5); }
+  .is-leaving .page-loader { opacity: 1; animation: page-load 3s cubic-bezier(0.1, 0.7, 0.3, 1) forwards; }
+  @keyframes page-load { from { width: 0; } to { width: 85%; } }
+  @media (prefers-reduced-motion: reduce) { .is-leaving .page-loader { animation: none; width: 85%; } }
   footer { padding: 32px 24px; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
   @media (max-width: 600px) {
     header.hero { padding: 64px 20px 48px; }
@@ -126,13 +160,30 @@
     .board { grid-template-columns: 1fr; }
     .grad-feature { grid-template-columns: 1fr; gap: 20px; }
     .gallery.three, .gallery.two { grid-template-columns: 1fr; }
+    .chart { padding: 18px 16px; }
+    .plot .row { grid-template-columns: 96px 1fr 48px; gap: 8px; }
+    .rlabel { font-size: 0.8rem; }
+    .rval { font-size: 0.8rem; }
+    .datatable { overflow-x: auto; }
     .contact { flex-direction: column; text-align: center; gap: 18px; padding: 20px; }
     .photo { width: 100%; max-width: 240px; height: auto; aspect-ratio: 1 / 1; align-self: center; }
     .contact .links a { margin: 0 4px 8px; }
   }
 </style>
+<script>
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+    document.documentElement.classList.add('is-leaving');
+  });
+  window.addEventListener('pageshow', function () { document.documentElement.classList.remove('is-leaving'); });
+</script>
 </head>
 <body>
+<div class="page-loader" aria-hidden="true"></div>
 
 <header class="hero">
   <div class="wrap">
