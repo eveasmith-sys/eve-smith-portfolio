@@ -763,3 +763,8 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
   .portrait.square { width: 180px; }
   .contact-block .btns { flex-wrap: wrap; }
 }
+/* Phones: show the whole intro photo, no bottom crop */
+@media (max-width: 720px) {
+  .hero-photo.intro { aspect-ratio: auto; }
+  .hero-photo.intro.cutout img { padding: 8% 14% 0; }
+}
