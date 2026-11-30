@@ -85,4 +85,12 @@
       m.addEventListener('blur', hide);
     });
   }
+  /* Copy buttons on prompt boxes */
+  document.querySelectorAll('.prompt .copy-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.closest('.prompt').querySelector('pre').innerText;
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {}); 
+    });
+  });
 })();

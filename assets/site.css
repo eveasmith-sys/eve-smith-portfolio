@@ -772,3 +772,9 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
 .prose ol { list-style: none; counter-reset: step; padding-left: 0; margin: 8px 0 22px; }
 .prose ol > li { counter-increment: step; padding-left: 34px; }
 .prose ol > li::before { content: counter(step); width: 22px; height: 22px; border-radius: 50%; top: .1em; left: 0; background: var(--teal-soft); color: var(--teal); font-size: .78rem; font-weight: 600; display: grid; place-items: center; }
+/* Copy-and-paste prompt boxes */
+.prompt { margin: 18px 0 24px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--paper-2); overflow: hidden; }
+.prompt-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.copy-btn { font: inherit; letter-spacing: .06em; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.copy-btn:hover { border-color: var(--ink); }
+.prompt pre { margin: 0; padding: 16px; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .84rem; line-height: 1.6; color: var(--ink); max-height: 460px; overflow: auto; }
