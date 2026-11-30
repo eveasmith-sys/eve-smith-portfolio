@@ -200,6 +200,27 @@
     .photo { width: 100%; max-width: 240px; height: auto; aspect-ratio: 1 / 1; align-self: center; }
     .contact .links a { margin: 0 4px 8px; }
   }
+  .board .card { overflow: hidden; }
+  .cover {
+    display: block; margin: -24px -26px 16px; aspect-ratio: 16 / 9;
+    background: var(--accent-soft); border-bottom: 1px solid var(--line); overflow: hidden;
+  }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+  .card:hover .cover img { transform: scale(1.03); }
+  .interests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 26px; }
+  .interest { background: var(--accent-soft); border-radius: 14px; padding: 18px 18px 16px; }
+  .interest svg {
+    width: 34px; height: 34px; fill: none; stroke: var(--accent); stroke-width: 1.6;
+    stroke-linecap: round; stroke-linejoin: round; margin-bottom: 8px;
+  }
+  .interest h3 { font-size: 1.02rem; margin: 0 0 4px; }
+  .interest p { font-size: 0.9rem; color: var(--muted); margin: 0; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .cover { margin: -20px -20px 14px; }
+    .interests { grid-template-columns: 1fr; }
+    .interest { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; padding: 14px 16px; }
+    .interest svg { grid-row: span 2; margin: 2px 0 0; }
+  }
 </style>
 <script>
   document.addEventListener('click', function (e) {
@@ -240,6 +261,7 @@
     <h2>Pinned and latest</h2>
     <div class="board">
       <div class="card feature">
+        <a class="cover" href="dissertation.html" tabindex="-1"><img src="images/cover-dissertation.jpg" alt="AI and human advice stimuli from my dissertation experiment" loading="lazy" width="800" height="450"></a>
         <div class="tags"><span class="tag pin">Pinned</span><span class="tag">Research</span></div>
         <h3>My dissertation: trust and automation bias in AI-assisted neuroimaging</h3>
         <p class="date">2025 – 2026 · Supervisor: Dr Karen Bunday</p>
@@ -247,6 +269,7 @@
         <a class="more" href="dissertation.html">Read more &rarr;</a>
       </div>
       <div class="card feature">
+        <a class="cover" href="cv.html" tabindex="-1"><img src="images/cover-cv.jpg" alt="The first page of my CV" loading="lazy" width="800" height="450"></a>
         <div class="tags"><span class="tag pin">Pinned</span><span class="tag">CV</span></div>
         <h3>My CV</h3>
         <p class="date">Updated November 2026</p>
@@ -254,6 +277,7 @@
         <a class="more" href="cv.html">View my CV &rarr;</a>
       </div>
       <div class="card">
+        <a class="cover" href="graduation.html" tabindex="-1"><img src="images/cover-grad.jpg" alt="Me in my graduation gown by the Houses of Parliament" loading="lazy" width="800" height="450"></a>
         <div class="tags"><span class="tag">News</span></div>
         <h3>Graduated with a 2:1 in Cognitive and Clinical Neuroscience</h3>
         <p class="date">November 2026</p>
@@ -261,6 +285,7 @@
         <a class="more" href="graduation.html">See photos &rarr;</a>
       </div>
       <div class="card">
+        <a class="cover" href="emotion-research.html" tabindex="-1"><img src="images/cover-selfeff.jpg" alt="My self-efficacy research poster" loading="lazy" width="800" height="450"></a>
         <div class="tags"><span class="tag">Poster</span></div>
         <h3>Does emotional self-efficacy predict how we feel under stress?</h3>
         <p class="date">November 2025</p>
@@ -268,6 +293,7 @@
         <a class="more" href="emotion-research.html">View poster &rarr;</a>
       </div>
       <div class="card">
+        <a class="cover" href="poster.html" tabindex="-1"><img src="images/cover-grant.jpg" alt="Me with my grant proposal poster" loading="lazy" width="800" height="450"></a>
         <div class="tags"><span class="tag">Poster</span></div>
         <h3>Grant proposal: how the brain weighs AI versus human advice</h3>
         <p class="date">November 2025</p>
@@ -275,6 +301,7 @@
         <a class="more" href="poster.html">View poster &rarr;</a>
       </div>
       <div class="card">
+        <a class="cover" href="cv.html#education" tabindex="-1"><img src="images/cover-cuhk.jpg" alt="Me at the CUHK International Summer School 2025" loading="lazy" width="800" height="450"></a>
         <div class="tags"><span class="tag">Experience</span></div>
         <h3>Summer school at the Chinese University of Hong Kong</h3>
         <p class="date">Summer 2025</p>
@@ -288,6 +315,23 @@
 <section id="about">
   <div class="wrap">
     <h2>About me</h2>
+    <div class="interests">
+      <div class="interest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/><path d="M8 12h2l1.5-3 2 6 1.5-3h2"/></svg>
+        <h3>AI in healthcare</h3>
+        <p>When clinicians and patients trust AI advice, and when they should not.</p>
+      </div>
+      <div class="interest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0"/><path d="M14 20a4 4 0 0 1 7.5-2"/></svg>
+        <h3>Social psychology</h3>
+        <p>How the source of advice, human or machine, changes how we weigh it.</p>
+      </div>
+      <div class="interest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/><path d="M12 9h2.5M12 14h3"/></svg>
+        <h3>Cognition and decisions</h3>
+        <p>The brain networks behind uncertainty, attention and choice.</p>
+      </div>
+    </div>
     <p>I am a Cognitive and Clinical Neuroscience graduate from the University of Westminster (BPS-accredited BSc, 2:1, 2026). I am most interested in where three fields meet: AI in healthcare, social psychology, and the neuroscience of cognition and decision-making. I want to understand how people decide whether to trust the information and tools in front of them, especially when the stakes are clinical.</p>
     <p>Most of my research has followed that thread. My <a href="dissertation.html">dissertation</a> tested whether people over-trust AI advice when judging brain-scan-style images, and found that uncertainty mattered more than whether the advice came from AI or a person. My <a href="poster.html">grant proposal poster</a> took the same question into the brain, proposing an fMRI and eye-tracking study of how AI and human advice engage networks for uncertainty monitoring, cognitive control and social cognition. In my <a href="emotion-research.html">data science project</a> I analysed survey data on how emotional self-efficacy and regulation strategies relate to how people feel under stress, and I have also presented work on how task difficulty and frustration affect error rates.</p>
     <p>I am looking for research and clinical research roles, with data science and analytics as a second direction. I bring hands-on experience of experimental design in Gorilla, Python and GEE modelling, plus experience as PA to a CEO, where I supported HR administration, researched UK employment law and helped set up the company's HR processes.</p>
