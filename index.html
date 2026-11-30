@@ -23,7 +23,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
 <script src="assets/site.js" defer></script>
@@ -41,9 +41,18 @@
 <main>
 <header class="hero-home">
   <div class="wrap hero-main">
-    <figure class="hero-photo reveal">
-      <img src="images/hero-grad.jpg" alt="Eve in her graduation gown by the Thames" width="448" height="560">
-      <figcaption>Graduation day by the Thames, November 2026</figcaption>
+    <figure class="hero-photo intro reveal">
+      <img src="images/eve-intro.jpg" alt="Portrait of Eve Smith" width="900" height="1200">
+      <span class="note n-hi" aria-hidden="true">hi, I'm Eve!
+        <svg viewBox="0 0 90 60"><path d="M6 8 C 30 4, 60 14, 70 44"/><path d="M58 38 L 70 46 L 76 32"/></svg>
+      </span>
+      <span class="note n-grad" aria-hidden="true">neuroscience grad, 2026
+        <svg viewBox="0 0 160 14"><path d="M4 9 C 40 3, 90 13, 156 6"/></svg>
+      </span>
+      <span class="note n-vb" aria-hidden="true">volleyball player<br>&amp; referee
+        <svg class="ball" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 5 C 26 14, 26 26, 20 35"/><path d="M6 15 C 16 20, 28 20, 35 12"/><path d="M7 27 C 16 22, 28 24, 33 30"/></svg>
+      </span>
+      <figcaption class="visually-hidden">Labelled: hi, I'm Eve; neuroscience graduate, 2026; volleyball player and referee.</figcaption>
     </figure>
     <div class="hero-copy">
       <p class="kicker">Portfolio · Research and data</p>
