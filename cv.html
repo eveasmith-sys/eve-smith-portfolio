@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – Eve Smith</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d2330;
+    --muted: #5b6474;
+    --paper: #faf8f4;
+    --card: #ffffff;
+    --accent: #2f6f6a;
+    --accent-soft: #dcebe8;
+    --line: #e4e0d8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+  header.hero {
+    padding: 96px 24px 72px;
+    background: linear-gradient(160deg, var(--accent-soft), var(--paper) 70%);
+    border-bottom: 1px solid var(--line);
+  }
+  header.hero.small { padding: 40px 24px 48px; }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .wrap.wide { max-width: 1180px; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
+  header.hero.small h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+  .back { display: table; margin-bottom: 28px; font-weight: 500; text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  .tagline { font-size: 1.15rem; color: var(--muted); max-width: 640px; margin: 16px 0 28px; }
+  .links a {
+    display: inline-block; margin: 0 10px 10px 0; padding: 10px 18px;
+    border-radius: 999px; border: 1px solid var(--accent); color: var(--accent);
+    text-decoration: none; font-weight: 500;
+  }
+  .links a.primary { background: var(--accent); color: #fff; }
+  section { padding: 64px 24px; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { font-size: 1.8rem; margin-bottom: 24px; }
+  .subhead {
+    font-family: "Inter", system-ui, sans-serif; font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+    margin: 32px 0 14px;
+  }
+  .subhead.first { margin-top: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px 26px; margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.2rem; }
+  .card.feature { border-color: var(--accent); border-width: 2px; }
+  .card .more { display: inline-block; margin-top: 14px; font-weight: 600; text-decoration: none; }
+  .card .more:hover { text-decoration: underline; }
+  .board {
+    display: grid; gap: 18px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .board .card { margin-bottom: 0; display: flex; flex-direction: column; }
+  .board .card p { margin: 0 0 6px; }
+  .board .card .more { margin-top: auto; padding-top: 12px; }
+  .tags { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tag {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  }
+  .tag.pin { background: var(--accent); color: #fff; }
+  .date { color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
+  @media (max-width: 900px) { .board { grid-template-columns: repeat(2, 1fr); } }
+  .meta { color: var(--muted); font-size: 0.92rem; margin: 4px 0 10px; }
+  .label {
+    display: inline-block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  ul { padding-left: 20px; margin: 8px 0 0; }
+  li { margin-bottom: 6px; }
+  .facts { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 0; }
+  .facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .facts dt { color: var(--muted); font-size: 0.85rem; }
+  .facts dd { margin: 2px 0 0; font-weight: 600; }
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skills span {
+    background: var(--accent-soft); color: var(--accent);
+    padding: 6px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 500;
+  }
+  .placeholder { color: var(--muted); font-style: italic; }
+  .contact { display: flex; align-items: stretch; gap: 32px; padding: 28px; }
+  .contact-text { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .contact h3 { font-size: 1.6rem; line-height: 1; margin: 0 0 12px; }
+  .contact p { margin: 0 0 18px; color: var(--muted); }
+  .contact .links a { margin-bottom: 0; }
+  .contact .meta { margin: 16px 0 0; overflow-wrap: anywhere; }
+  .photo { width: 200px; height: 200px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 4px solid var(--accent-soft); }
+  .grad-feature { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; align-items: center; }
+  .quote { margin: 8px 0 22px; padding-left: 18px; border-left: 3px solid var(--accent); }
+  .quote p { font-size: 1.05rem; margin: 0 0 12px; }
+  .zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .zoom img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .gallery { display: grid; gap: 18px; margin: 8px 0 18px; }
+  .gallery.three { grid-template-columns: repeat(3, 1fr); }
+  .gallery.three .zoom img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
+  .gallery.two { grid-template-columns: repeat(2, 1fr); }
+  .gallery.two .zoom img { aspect-ratio: 3 / 2; object-fit: cover; object-position: center 40%; }
+  .photo-item { margin: 0; }
+  .photo-item figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+  .lightbox { position: fixed; inset: 0; background: rgba(20, 24, 32, 0.9); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 10; cursor: zoom-out; }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  .lightbox .close { position: absolute; top: 12px; right: 18px; font-size: 2.4rem; color: #fff; background: none; border: 0; cursor: pointer; }
+  footer { padding: 32px 24px; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
+  @media (max-width: 600px) {
+    header.hero { padding: 64px 20px 48px; }
+    header.hero.small { padding: 32px 20px 40px; }
+    section { padding: 48px 20px; }
+    .card { padding: 20px; }
+    .board { grid-template-columns: 1fr; }
+    .grad-feature { grid-template-columns: 1fr; gap: 20px; }
+    .gallery.three, .gallery.two { grid-template-columns: 1fr; }
+    .contact { flex-direction: column; text-align: center; gap: 18px; padding: 20px; }
+    .photo { width: 100%; max-width: 240px; height: auto; aspect-ratio: 1 / 1; align-self: center; }
+    .contact .links a { margin: 0 4px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero small">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; Back to home</a>
+    <h1>Curriculum vitae</h1>
+    <p class="tagline">Eve Smith · BSc Cognitive and Clinical Neuroscience (2:1) · East London</p>
+    <nav class="links">
+      <a href="#research">Research</a>
+      <a href="#work">Work</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a class="primary" href="index.html#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <div>
+      <div class="card feature">
+        <span class="label">Dissertation</span>
+        <h3>Trust Calibration and Automation Bias in AI-Assisted Neuroimaging Decisions</h3>
+        <p class="meta">University of Westminster · Supervisor: Dr Karen Bunday · Sep 2025 – 2026</p>
+        <ul>
+          <li>Built a between-subjects experiment in Gorilla (N = 112; AI, human and no-advice groups) on trust, error detection and accuracy with neuroimaging-style advice.</li>
+          <li>Python (NumPy) for stimuli and data processing; GEE models in Jamovi.</li>
+          <li>GDPR-compliant data handling and anonymised participant records.</li>
+        </ul>
+        <a class="more" href="dissertation.html">Read more &rarr;</a>
+      </div>
+      <div class="card">
+        <h3>Data Science Capstone Project</h3>
+        <p class="meta">University of Westminster · Sep 2025 – 2026</p>
+        <ul>
+          <li>Analysed selected datasets and presented the findings in a research poster, applying statistical analysis, visualisation and scientific reporting.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Posters and presentations</h3>
+        <p class="meta">University of Westminster · 2024 – 2025</p>
+        <ul>
+          <li><strong>Self-Efficacy and Performance in Data Science Tasks</strong>, poster (Nov 2025)</li>
+          <li><a href="poster.html"><strong>Neural and Attentional Mechanisms of Trust Calibration When Evaluating Advice from AI Versus Human Agents</strong></a>, grant proposal poster (Nov 2025)</li>
+          <li><strong>Does Task Difficulty and Frustration Impact Error Rates?</strong>, lead presenter (Mar 2025)</li>
+          <li><strong>Changes in Vision Across the Lifespan</strong>, lead presenter (Nov 2024)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Work</h2>
+    <div>
+      <div class="card">
+        <h3>Personal Assistant to CEO and HR Administration</h3>
+        <p class="meta">PureSeoul Ltd · Aug 2022 – Jun 2025</p>
+        <ul>
+          <li>Supported HR administration and helped set up the company's HR and recruitment processes as the business scaled.</li>
+          <li>Screened thousands of applications, interviewed around 100 candidates and hired about 20 staff, then trained a dedicated HR hire to take over.</li>
+          <li>Researched UK employment law; drafted and updated company policies and handbook.</li>
+          <li>Managed payroll and shift scheduling for 100+ employees, plus onboarding and offboarding.</li>
+          <li>Led a six-month office build-out and moved the company onto Xero and BrightHR.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Caregiver (Batten disease)</h3>
+        <p class="meta">Private · About 6 months, 2023</p>
+        <ul>
+          <li>Cared for a teenager with Batten disease, a progressive neurodegenerative condition.</li>
+          <li>Adapted communication as the condition affected cognition and behaviour.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>English Tutor</h3>
+        <p class="meta">Preply and independent · Oct 2025 – present</p>
+        <ul>
+          <li>One-to-one online tutoring in confidence and spoken fluency, including IELTS speaking preparation.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Digital Content and Public Engagement</h3>
+        <p class="meta">Xiaohongshu (RED) · Sep 2024 – present</p>
+        <ul>
+          <li>Bilingual educational, lifestyle and sports content: 5.4k followers, 70,000+ engagements.</li>
+          <li>Institutional collaborations with the Chinese University of Hong Kong.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Grade 4 Referee</h3>
+        <p class="meta">Volleyball England · Aug 2026 – present</p>
+        <ul>
+          <li>Officiate matches, applying the rules fairly and making quick decisions under pressure.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Leadership and coaching</h3>
+        <p class="meta">Sport and community</p>
+        <ul>
+          <li>Treasurer and Captain, University Badminton Women's First Team</li>
+          <li>Social Secretary, University of Westminster Volleyball Club</li>
+          <li>Founder and Organiser, Women's Group, Schlime Volleyball Club</li>
+          <li>England Athletics Level 2 Coach (3 years)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div>
+      <div class="card">
+        <h3>BSc (Hons) Cognitive and Clinical Neuroscience</h3>
+        <p class="meta">University of Westminster · BPS-accredited · 2:1 · Sep 2022 – Aug 2026</p>
+        <ul>
+          <li><strong>Key modules:</strong> Cognitive Disorders; Neuropharmacology; Systems Neuroscience; Brain and Cognition; Advanced Research Techniques; Cognitive and Clinical Research Methods; Data Science Applications in Psychology</li>
+          <li><strong>Research training:</strong> EEG, MEG, fMRI, TMS, tDCS and eye-tracking; experimental design, ethics, preregistration and statistical reporting</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>International Summer School</h3>
+        <p class="meta">Chinese University of Hong Kong · Jun – Aug 2025</p>
+        <ul>
+          <li>Traditional Chinese Medicine; Film Directors.</li>
+          <li>Funded by the Turing Scheme through the University of Westminster.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>A levels and BTEC</h3>
+        <p class="meta">Leyton Sixth Form College · Sep 2020 – Jun 2022</p>
+        <ul>
+          <li>A level Biology, A level Psychology, BTEC Sport and Exercise Science (Distinction*)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Awards</h3>
+        <p class="meta">Academic and community</p>
+        <ul>
+          <li>Westminster Award (2024)</li>
+          <li>Turing Scheme funding for CUHK Summer School (2025)</li>
+          <li>Jack Petchey Award (2017)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="subhead first">Research</p>
+    <div class="skills">
+      <span>Experimental design</span>
+      <span>Survey design</span>
+      <span>Clinical research</span>
+      <span>Human–AI interaction</span>
+      <span>Decision-making research</span>
+      <span>Ethics and preregistration</span>
+      <span>Literature review</span>
+      <span>APA reporting</span>
+      <span>GDPR data handling</span>
+    </div>
+    <p class="subhead">Data and tools</p>
+    <div class="skills">
+      <span>Python (NumPy)</span>
+      <span>R</span>
+      <span>SPSS</span>
+      <span>Jamovi</span>
+      <span>Gorilla</span>
+      <span>ANOVA, regression, GEE</span>
+      <span>Advanced Excel</span>
+    </div>
+    <p class="subhead">Languages</p>
+    <div class="skills">
+      <span>English (native)</span>
+      <span>Mandarin (HSK 2)</span>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Eve Smith · <a href="index.html">Home</a></footer>
+
+</body>
+</html>
