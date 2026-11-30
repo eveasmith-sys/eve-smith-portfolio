@@ -768,3 +768,7 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
   .hero-photo.intro { aspect-ratio: auto; }
   .hero-photo.intro.cutout img { padding: 8% 14% 0; }
 }
+/* Numbered steps in prose */
+.prose ol { list-style: none; counter-reset: step; padding-left: 0; margin: 8px 0 22px; }
+.prose ol > li { counter-increment: step; padding-left: 34px; }
+.prose ol > li::before { content: counter(step); width: 22px; height: 22px; border-radius: 50%; top: .1em; left: 0; background: var(--teal-soft); color: var(--teal); font-size: .78rem; font-weight: 600; display: grid; place-items: center; }
