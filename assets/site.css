@@ -734,3 +734,8 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
 .story-img.doc.wide { align-items: center; padding: 8% 9%; }
 .story-img.doc.wide img { border-radius: 3px; }
 .story:hover .story-img.doc img { transform: translateY(-4px); }
+/* Portrait cover photo (grant poster page) */
+.case-cover.tall { max-width: 704px; }
+.case-cover.tall .frame { aspect-ratio: 1 / 1; }
+.case-cover.tall img { object-position: center bottom; }
+@media (max-width: 720px) { .case-cover.tall .frame { aspect-ratio: 4 / 5; } }
