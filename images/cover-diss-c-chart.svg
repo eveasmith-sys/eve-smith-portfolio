@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" font-family="Inter, Arial, sans-serif">
+  <rect width="1600" height="1000" fill="#f6f2ea"/>
+  <text x="120" y="150" font-size="34" font-weight="600" letter-spacing="3" fill="#2f6f6a">ACCURACY BEFORE AND AFTER ADVICE</text>
+  <text x="120" y="205" font-size="30" fill="#5d6664">Mean proportion of images answered correctly</text>
+  <g font-size="26" fill="#5d6664">
+    <line x1="520" y1="270" x2="520" y2="800" stroke="#e3ddd1" stroke-width="2"/>
+    <line x1="745" y1="270" x2="745" y2="800" stroke="#e3ddd1" stroke-width="2"/>
+    <line x1="970" y1="270" x2="970" y2="800" stroke="#e3ddd1" stroke-width="2"/>
+    <line x1="1195" y1="270" x2="1195" y2="800" stroke="#e3ddd1" stroke-width="2"/>
+    <line x1="1420" y1="270" x2="1420" y2="800" stroke="#e3ddd1" stroke-width="2"/>
+    <text x="520" y="845" text-anchor="middle">70%</text><text x="745" y="845" text-anchor="middle">73%</text><text x="970" y="845" text-anchor="middle">76%</text><text x="1195" y="845" text-anchor="middle">79%</text><text x="1420" y="845" text-anchor="middle">82%</text>
+  </g>
+  <!-- x = 520 + (v-70)*75 -->
+  <g font-size="38" fill="#17201f">
+    <text x="120" y="378">AI advice</text>
+    <text x="120" y="548">Human advice</text>
+    <text x="120" y="718">No advice</text>
+  </g>
+  <g stroke-width="8" stroke="#c9c2b4"><line x1="790" y1="365" x2="1112.5" y2="365"/><line x1="880" y1="535" x2="1240" y2="535"/><line x1="805" y1="705" x2="820" y2="705"/></g>
+  <g fill="#2f6f6a"><circle cx="790" cy="365" r="20"/><circle cx="880" cy="535" r="20"/><circle cx="820" cy="705" r="20"/></g>
+  <g fill="#e0603f"><circle cx="1112.5" cy="365" r="20"/><circle cx="1240" cy="535" r="20"/><circle cx="805" cy="705" r="20" fill-opacity=".9"/></g>
+  <g font-size="34" font-weight="600" fill="#17201f"><text x="1150" y="377">+4.3 pts</text><text x="1278" y="547">+4.8 pts</text><text x="860" y="717">−0.2 pts</text></g>
+  <g font-size="28" fill="#5d6664"><circle cx="132" cy="920" r="12" fill="#2f6f6a"/><text x="156" y="930">Before advice</text><circle cx="402" cy="920" r="12" fill="#e0603f"/><text x="426" y="930">After advice</text></g>
+</svg>
