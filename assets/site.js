@@ -1,0 +1,88 @@
+/* Eve Smith portfolio: shared behaviour */
+(function () {
+  var root = document.documentElement;
+
+  /* Dark mode toggle */
+  function currentTheme() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+    function label() { btn.setAttribute('aria-label', currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'); }
+    label();
+    btn.addEventListener('click', function () {
+      var next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+  });
+
+  /* Sticky nav shrinks on scroll */
+  var bar = document.querySelector('.topbar');
+  if (bar) {
+    var onScroll = function () { bar.classList.toggle('is-scrolled', window.scrollY > 24); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  /* Fade sections in as they scroll into view */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* Page transition: loading bar + fade when leaving */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+    if (/\.(pdf|jpg|png)$/i.test(url.pathname)) return;
+    root.classList.add('is-leaving');
+  });
+  window.addEventListener('pageshow', function () { root.classList.remove('is-leaving'); });
+
+  /* Lightbox for photos and posters */
+  var box = document.getElementById('lightbox');
+  if (box) {
+    var big = box.querySelector('img');
+    document.querySelectorAll('.zoom, .poster-frame').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var img = btn.querySelector('img');
+        big.src = img.currentSrc || img.src; big.alt = img.alt; box.hidden = false;
+      });
+    });
+    var close = function () { box.hidden = true; big.src = ''; };
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  }
+
+  /* Chart tooltips */
+  var tip = document.getElementById('charttip');
+  if (tip) {
+    var show = function (el) {
+      tip.textContent = el.getAttribute('data-tip'); tip.hidden = false;
+      var r = el.getBoundingClientRect(), t = tip.getBoundingClientRect();
+      var x = Math.min(Math.max(8, r.left + r.width / 2 - t.width / 2), window.innerWidth - t.width - 8);
+      tip.style.left = x + 'px'; tip.style.top = (r.top - t.height - 10 + window.scrollY) + 'px';
+    };
+    var hide = function () { tip.hidden = true; };
+    document.querySelectorAll('.chart .mark[data-tip]').forEach(function (m) {
+      m.addEventListener('mouseenter', function () { show(m); });
+      m.addEventListener('focus', function () { show(m); });
+      m.addEventListener('click', function () { show(m); });
+      m.addEventListener('mouseleave', hide);
+      m.addEventListener('blur', hide);
+    });
+  }
+})();
