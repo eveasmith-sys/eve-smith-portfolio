@@ -703,38 +703,23 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
 .topbar.is-scrolled .brand { font-size: 1.1rem; }
 @media (max-width: 720px) { .topbar .brand-name { display: none; } .monogram { width: 34px; height: 34px; } .topbar nav a { padding: 8px 8px; font-size: .86rem; } }
 
-/* Intro photo with handwritten notes */
+/* Intro portrait */
 .hero-main { grid-template-columns: 4fr 7fr; gap: 72px; }
 .hero-photo.intro { position: relative; max-width: 400px; justify-self: center; width: 100%; }
-.hero-photo.intro img { filter: none; aspect-ratio: 3 / 4; object-position: center 30%; border-radius: 18px; box-shadow: var(--shadow); }
+.hero-photo.intro img { filter: none; height: auto; aspect-ratio: 3 / 4; object-position: center 30%; border-radius: 18px; box-shadow: var(--shadow); }
+/* Cut-out version: portrait standing in a soft arch */
+.hero-photo.intro.cutout { isolation: isolate; }
+.hero-photo.intro.cutout::before {
+  content: ""; position: absolute; z-index: -1; left: 4%; right: 4%; top: 9%; bottom: 0;
+  border-radius: 999px 999px 18px 18px; background: var(--teal-soft);
+}
+.hero-photo.intro.cutout img { aspect-ratio: auto; border-radius: 0 0 18px 18px; box-shadow: none; }
 .deck { font-size: clamp(1.25rem, 1.9vw, 1.55rem); }
 .hero-name { font-size: clamp(3rem, 5.6vw, 5rem); }
-.note {
-  position: absolute; font-family: "Caveat", "Segoe Print", cursive; font-weight: 700;
-  font-size: 1.55rem; line-height: 1; color: var(--coral-ink); white-space: nowrap; pointer-events: none;
-}
-.note svg { position: absolute; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.n-hi { top: 6%; right: -22%; transform: rotate(6deg); }
-.n-hi svg { width: 70px; height: 48px; left: -58px; top: 18px; transform: scaleX(-1); }
-.n-grad { bottom: 9%; left: -14%; transform: rotate(-5deg); color: var(--teal); background: var(--paper); padding: 4px 10px 6px; border-radius: 6px; box-shadow: var(--shadow); }
-.n-grad svg { width: 92%; height: 10px; left: 4%; bottom: -4px; }
-.n-vb { bottom: -7%; right: -12%; transform: rotate(4deg); text-align: left; padding-left: 40px; }
-.n-vb .ball { width: 32px; height: 32px; left: 0; top: 2px; stroke-width: 2; }
-.js .hero-photo.intro .note { opacity: 0; transition: opacity .6s ease .5s; }
-.js .hero-photo.intro.in .note { opacity: 1; }
 @media (max-width: 980px) {
-  .hero-photo.intro { order: 2; justify-self: start; max-width: 340px; margin: 12px 0 40px 0; }
+  .hero-main { grid-template-columns: 1fr; gap: 32px; }
+  .hero-photo.intro { justify-self: start; max-width: 340px; }
 }
 @media (max-width: 720px) {
-  .hero-photo.intro { max-width: 78%; margin-left: 4%; }
-  .note { font-size: 1.3rem; }
-  .n-hi { right: -26%; top: 4%; }
-  .n-hi svg { width: 52px; height: 36px; left: -44px; }
-  .n-grad { left: -6%; }
-  .n-vb { right: -24%; }
+  .hero-photo.intro { order: -1; max-width: 72%; margin: 24px 0 8px 0; justify-self: center; }
 }
-.n-hi { top: -7%; right: -6%; }
-.n-hi svg { left: -50px; top: 14px; width: 56px; height: 44px; }
-@media (max-width: 980px) { .hero-main { grid-template-columns: 1fr; gap: 32px; } }
-@media (max-width: 720px) { .n-hi { right: -10%; top: -6%; } .hero-photo.intro { margin-top: 28px; } }
-@media (max-width: 720px) { .hero-photo.intro { order: -1; max-width: 66%; margin: 24px 0 36px 4%; } }
