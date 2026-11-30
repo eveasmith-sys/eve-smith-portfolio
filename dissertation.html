@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dissertation – Eve Smith</title>
+<meta name="description" content="Trust calibration and automation bias in AI-assisted neuroimaging decisions: a 112-person behavioural experiment.">
+<link rel="canonical" href="https://eveasmith-sys.github.io/eve-smith-portfolio/dissertation.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eve Smith">
+<meta property="og:title" content="Dissertation – Eve Smith">
+<meta property="og:description" content="Trust calibration and automation bias in AI-assisted neuroimaging decisions: a 112-person behavioural experiment.">
+<meta property="og:url" content="https://eveasmith-sys.github.io/eve-smith-portfolio/dissertation.html">
+<meta property="og:image" content="https://eveasmith-sys.github.io/eve-smith-portfolio/images/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eve Smith – Cognitive and Clinical Neuroscience graduate">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eveasmith-sys.github.io/eve-smith-portfolio/images/preview.jpg">
+<meta name="theme-color" content="#2f6f6a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -151,6 +167,15 @@
   .is-leaving .page-loader { opacity: 1; animation: page-load 3s cubic-bezier(0.1, 0.7, 0.3, 1) forwards; }
   @keyframes page-load { from { width: 0; } to { width: 85%; } }
   @media (prefers-reduced-motion: reduce) { .is-leaving .page-loader { animation: none; width: 85%; } }
+  .topbar { position: sticky; top: 0; z-index: 50; background: rgba(250, 248, 244, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .topbar-inner { max-width: 968px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; height: 56px; }
+  .brand { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.15rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .topbar nav { display: flex; gap: 4px; }
+  .topbar nav a { color: var(--muted); text-decoration: none; font-weight: 500; font-size: 0.95rem; padding: 6px 12px; border-radius: 999px; }
+  .topbar nav a:hover { color: var(--accent); background: var(--accent-soft); }
+  .topbar nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+  .intro-mobile { display: none; }
+  section[id], #board { scroll-margin-top: 64px; }
   footer { padding: 32px 24px; text-align: center; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--line); }
   @media (max-width: 600px) {
     header.hero { padding: 64px 20px 48px; }
@@ -158,6 +183,12 @@
     section { padding: 48px 20px; }
     .card { padding: 20px; }
     .board { grid-template-columns: 1fr; }
+    .topbar-inner { padding: 0 16px; height: 52px; gap: 8px; }
+    .brand { font-size: 1.05rem; }
+    .topbar nav { gap: 0; }
+    .topbar nav a { padding: 6px 7px; font-size: 0.86rem; }
+    .intro-mobile { display: block; margin: -12px 0 24px; font-size: 1rem; }
+    header.hero { padding-top: 40px; }
     .grad-feature { grid-template-columns: 1fr; gap: 20px; }
     .gallery.three, .gallery.two { grid-template-columns: 1fr; }
     .chart { padding: 18px 16px; }
@@ -184,10 +215,15 @@
 </head>
 <body>
 <div class="page-loader" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">Eve Smith</a>
+    <nav aria-label="Main"><a href="index.html">Home</a><a href="cv.html">CV</a><a href="index.html#board" aria-current="page">Research</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</header>
 
 <header class="hero small">
   <div class="wrap">
-    <a class="back" href="index.html">&larr; Back to home</a>
     <p class="label">Dissertation · BSc Cognitive and Clinical Neuroscience</p>
     <h1>Trust Calibration and Automation Bias in AI-Assisted Neuroimaging Decisions</h1>
     <p class="tagline">University of Westminster · Supervisor: Dr Karen Bunday · Sep 2025 – 2026</p>
