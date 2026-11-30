@@ -219,12 +219,12 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: 20px; }
 .status { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; font-weight: 500; color: var(--muted); }
 .status i { width: 8px; height: 8px; border-radius: 50%; background: #3fae6a; }
 .hero-main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 72px; align-items: center; }
-.hero-name { font-size: clamp(3.6rem, 10.5vw, 9.5rem); line-height: .9; letter-spacing: -0.04em; font-weight: 400; margin: 0 0 36px -0.04em; }
+.hero-name { font-size: clamp(3.4rem, 8vw, 7.2rem); line-height: .95; letter-spacing: -0.03em; font-weight: 400; margin: 0 0 32px -0.03em; }
 .hero-name .l2 { display: block; font-style: italic; color: var(--teal); }
 .hero-name .dot { color: var(--coral); font-style: normal; }
 .hero-copy .lede { margin: 0 0 32px; max-width: 40ch; }
 .hero-photo { margin: 0; }
-.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 40%; border-radius: var(--r); filter: var(--grade); }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; border-radius: var(--r); filter: var(--grade); }
 .hero-photo figcaption { margin-top: 12px; font-size: .8rem; line-height: 1.45; color: var(--muted); }
 
 /* ---------- Bento board ---------- */
@@ -484,7 +484,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: 40px 0 48px; font
   .tile.feature .tile-img { aspect-ratio: 16 / 9; flex: none; min-height: 0; }
   .hero-main { grid-template-columns: 1fr; gap: 40px; }
   .hero-photo { max-width: none; }
-  .hero-photo img { aspect-ratio: 4 / 3; object-position: center 62%; }
+  .hero-photo { max-width: 340px; }
+  .hero-photo img { aspect-ratio: 4 / 5; }
   .about-grid { grid-template-columns: 1fr; gap: 48px; }
   .photo-stack { max-width: 480px; position: relative; top: 0; }
   .about-photos { position: static; grid-template-columns: 1fr 1fr; }
@@ -510,7 +511,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: 40px 0 48px; font
   .theme-toggle { width: 34px; height: 34px; margin-left: 4px; }
   .hero-home { padding: 24px 0 56px; }
   .hero-top { margin-bottom: 32px; }
-  .hero-name { font-size: clamp(3.6rem, 21vw, 6rem); margin-bottom: 24px; }
+  .hero-name { font-size: clamp(3.2rem, 17vw, 5rem); margin-bottom: 24px; }
   .bento { grid-template-columns: 1fr; gap: 16px; }
   .tile, .tile.wide, .tile.feature { grid-column: auto; }
   .tile.feature .tile-body { padding: 22px 22px 24px; }
