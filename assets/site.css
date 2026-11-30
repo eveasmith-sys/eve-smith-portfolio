@@ -692,3 +692,13 @@ section[id] { scroll-margin-top: 64px; }
 .topbar.is-scrolled .brand { font-size: 1.15rem; }
 .brand { transition: font-size .3s ease; }
 @media (max-width: 720px) { .topbar .brand-name { display: inline; font-size: 1.1rem; } .topbar nav a { padding: 8px 6px; font-size: .84rem; } }
+/* Outline-ring monogram */
+.monogram .m-ring { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.monogram .m-txt { fill: var(--ink); font-family: var(--serif); font-style: normal; font-weight: 500; letter-spacing: .02em; }
+.monogram { width: 38px; height: 38px; }
+.topbar.is-scrolled .monogram { width: 32px; height: 32px; }
+a:hover > .monogram { transform: none; }
+a:hover > .monogram .m-ring { stroke: var(--coral); }
+.topbar .brand { font-size: 1.2rem; }
+.topbar.is-scrolled .brand { font-size: 1.1rem; }
+@media (max-width: 720px) { .topbar .brand-name { display: none; } .monogram { width: 34px; height: 34px; } .topbar nav a { padding: 8px 8px; font-size: .86rem; } }
