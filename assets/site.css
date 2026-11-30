@@ -724,3 +724,7 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
 @media (max-width: 720px) {
   .hero-photo.intro { order: -1; max-width: 72%; margin: 24px 0 8px 0; justify-self: center; }
 }
+/* Tighter gap between the intro and Selected work */
+.hero-home { padding-bottom: 48px; }
+#board { padding-top: 56px; }
+@media (max-width: 720px) { .hero-home { padding-bottom: 40px; } #board { padding-top: 48px; } }
