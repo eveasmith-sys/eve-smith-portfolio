@@ -711,7 +711,7 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
 .hero-photo.intro.cutout { isolation: isolate; }
 .hero-photo.intro.cutout::before {
   content: ""; position: absolute; z-index: -1; left: 4%; right: 4%; top: 9%; bottom: 0;
-  border-radius: 999px 999px 18px 18px; background: var(--teal-soft);
+  border-radius: 999px 999px 18px 18px; background: #d8e8e4; /* stays light in dark mode so the photo edges blend */
 }
 .hero-photo.intro.cutout img { aspect-ratio: auto; border-radius: 0 0 18px 18px; box-shadow: none; }
 .deck { font-size: clamp(1.25rem, 1.9vw, 1.55rem); }
