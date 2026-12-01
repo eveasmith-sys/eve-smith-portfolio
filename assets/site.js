@@ -116,6 +116,24 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); }
     });
     var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); });
+    // Scale the fixed 1120 x 630 slide canvas to the track width, like a PowerPoint slide
+    var fit = function () { var i = cur(); deck.style.setProperty('--k', track.clientWidth / 1120); track.scrollLeft = i * track.clientWidth; };
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(track); else window.addEventListener('resize', fit);
+    fit();
+    var full = deck.querySelector('.deck-full');
+    if (full) {
+      var setFull = function (on) {
+        var i = cur();
+        // move the deck to <body> while full screen, so no transformed parent can trap it
+        if (on) { deck._home = document.createComment('deck'); deck.parentNode.insertBefore(deck._home, deck); document.body.appendChild(deck); }
+        else if (deck._home) { deck._home.parentNode.insertBefore(deck, deck._home); deck._home.remove(); deck._home = null; }
+        deck.classList.toggle('is-full', on); document.documentElement.classList.toggle('deck-open', on);
+        full.setAttribute('aria-pressed', on); full.setAttribute('aria-label', on ? full.dataset.close : full.dataset.open);
+        requestAnimationFrame(function () { fit(); track.scrollLeft = i * track.clientWidth; track.focus({ preventScroll: true }); if (!on) deck.scrollIntoView({ block: 'center' }); });
+      };
+      full.addEventListener('click', function () { setFull(!deck.classList.contains('is-full')); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && deck.classList.contains('is-full')) setFull(false); });
+    }
     update();
   });
 })();
