@@ -827,3 +827,20 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
   .interest { padding: 16px 0; border-bottom: 1px solid var(--line); }
   .interest:last-child { border-bottom: 0; }
 }
+/* Language menu (EN / 繁 / 简) */
+.lang-menu { position: relative; margin-left: 4px; }
+.lang-menu summary { list-style: none; display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font-size: .84rem; font-weight: 600; color: var(--ink); background: var(--paper); }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.lang-menu summary:hover, .lang-menu[open] summary { border-color: var(--teal); color: var(--teal); }
+.lang-list { position: absolute; right: 0; top: calc(100% + 8px); min-width: 150px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); box-shadow: var(--shadow); z-index: 60; display: grid; }
+.topbar nav .lang-list a { padding: 9px 12px; border-radius: 8px; font-size: .92rem; }
+.topbar nav .lang-list a::after { display: none; }
+.topbar nav .lang-list a:hover { background: var(--paper-2); }
+.topbar nav .lang-list a[aria-current="true"] { color: var(--teal); font-weight: 600; }
+@media (max-width: 720px) { .lang-menu { margin-left: 2px; } .lang-menu summary { height: 34px; padding: 0 8px; gap: 3px; } .lang-menu summary svg { display: none; } }
+/* Chinese text: system CJK fonts, a little more line height, no italics */
+:lang(zh) { --sans: "Inter", "PingFang TC", "PingFang SC", "Noto Sans TC", "Noto Sans SC", "Microsoft JhengHei", "Microsoft YaHei", system-ui, sans-serif; --serif: "Fraunces", "Songti TC", "Songti SC", "Noto Serif TC", "Noto Serif SC", serif; }
+:lang(zh) body { line-height: 1.75; }
+:lang(zh) em { font-style: normal; }
+:lang(zh) .kicker, :lang(zh) .eyebrow { letter-spacing: .08em; }

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何在一天内建立你自己的作品集网站 – Eve Smith</title>
+<meta name="description" content="我如何用 Claude 在大约一天内建立这个网站，附有可直接复制贴上的 Claude 指示和提示，让你做出属于自己的设计。">
+<link rel="canonical" href="https://eveasmith-sys.github.io/eve-smith-portfolio/zh-hans/how-i-built-this.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eve Smith">
+<meta property="og:title" content="如何在一天内建立你自己的作品集网站 – Eve Smith">
+<meta property="og:description" content="我如何用 Claude 在大约一天内建立这个网站，附有可直接复制贴上的 Claude 指示和提示，让你做出属于自己的设计。">
+<meta property="og:url" content="https://eveasmith-sys.github.io/eve-smith-portfolio/zh-hans/how-i-built-this.html">
+<meta property="og:image" content="https://eveasmith-sys.github.io/eve-smith-portfolio/images/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eve Smith – Cognitive and Clinical Neuroscience graduate">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eveasmith-sys.github.io/eve-smith-portfolio/images/preview.jpg">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://eveasmith-sys.github.io/eve-smith-portfolio/how-i-built-this.html"><link rel="alternate" hreflang="zh-Hant" href="https://eveasmith-sys.github.io/eve-smith-portfolio/zh-hant/how-i-built-this.html"><link rel="alternate" hreflang="zh-Hans" href="https://eveasmith-sys.github.io/eve-smith-portfolio/zh-hans/how-i-built-this.html">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
+<script src="../assets/site.js" defer></script>
+</head>
+<body id="top">
+<div class="page-loader" aria-hidden="true"></div>
+<div class="page-wait" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span class="page-wait-text">加载中</span></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html" aria-label="Eve Smith, home"><svg class="monogram" viewBox="0 0 48 48" aria-hidden="true"><circle class="m-ring" cx="24" cy="24" r="23.1"/><text class="m-txt" x="24" y="30.4" text-anchor="middle" font-size="17">ES</text></svg><span class="brand-name">Eve Smith</span></a>
+    <nav aria-label="Main"><a href="index.html" aria-current="page">首页</a><a href="cv.html">履历</a><a href="index.html#board">研究</a><a href="index.html#contact">联络</a><details class="lang-menu"><summary aria-label="语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>中文</span></summary><div class="lang-list"><a href="../how-i-built-this.html" lang="en" hreflang="en">English</a><a href="../zh-hant/how-i-built-this.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a><a href="../zh-hans/how-i-built-this.html" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></div></details><button type="button" class="theme-toggle" aria-label="切换至深色模式"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></nav>
+  </div>
+</header>
+
+<main>
+<header class="case-hero">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; 首页</a>
+    <p class="eyebrow">指南 · 网站幕后 · 2026 年 11 月</p>
+    <h1>如何在<em>一天内</em>建立你自己的作品集网站</h1>
+    <p class="lede" style="margin-top:24px;color:var(--muted)">我用人工智能助手 Claude，大约一天就建立了这个网站。以下是逐步的具体做法，附有可以直接复制贴上的指示和提示。这些内容的写法，会让你最终得到属于你自己的设计，而不是我的翻版。</p>
+    <dl class="case-meta">
+      <div><dt>你需要</dt><dd>一个免费的 GitHub 账户</dd></div>
+      <div><dt>帮手</dt><dd>人工智能助手 Claude</dd></div>
+      <div><dt>费用</dt><dd>免费托管</dd></div>
+      <div><dt>时间</dt><dd>大约一天</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">01</span><p class="eyebrow plain">准备</p></aside>
+    <div class="case-body prose reveal">
+      <h2>先收集好你的资料</h2>
+      <p>开始之前，先把你想放上网站的所有东西放进同一个资料夹：</p>
+      <ul>
+        <li>PDF 格式的履历。</li>
+        <li>你各个项目的海报、报告或简报。</li>
+        <li>几张你自己的照片，包括一张清晰的大头照。</li>
+        <li>每个项目的简短笔记：研究问题、你做了甚么、你的发现，以及你学到甚么。</li>
+      </ul>
+      <p>有真实内容，第一稿会比用占位文字好得多，助手亦不必猜测。</p>
+    </div>
+  </div>
+</section>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">02</span><p class="eyebrow plain">设定</p></aside>
+    <div class="case-body prose reveal">
+      <h2>建立 GitHub 仓库并开启 Pages</h2>
+      <ol>
+        <li>在 github.com 注册一个免费账户。</li>
+        <li>为你的网站建立一个新的仓库（repository），并上传第 1 步准备的文件。</li>
+        <li>打开仓库的 <strong>Settings</strong>，进入 <strong>Pages</strong>，并选择从 <strong>main</strong> 分支部署。</li>
+      </ol>
+      <p>网站有了首页之后，就会在类似 <em>yourname.github.io/your-repository</em> 的网址上线。托管是免费的。</p>
+    </div>
+  </div>
+</section>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">03</span><p class="eyebrow plain">指示</p></aside>
+    <div class="case-body prose reveal">
+      <h2>给 Claude 固定指示</h2>
+      <p>打开 Claude，连接你的 GitHub 仓库，并为你的网站建立一个专案（project）。把下面的文字贴到专案的指示（instructions）中，并填写方括号内的部分。Claude 在每次对话中都会遵守这些规则，你就不用重复说明。</p>
+      <div class="prompt"><div class="prompt-head"><span>专案指示</span><button type="button" class="copy-btn">复制</button></div><pre>你正在协助我建立及维护我的个人作品集网站，网站免费托管于 GitHub Pages。
+
+关于我
+- 姓名：[你的名字]
+- 背景：[学位、学科、大学、毕业年份]
+- 网站对象：[例如：研究领域的雇主、市场推广的招聘经理、博士导师]
+- 我正在寻找的职位：[例如：研究助理、数据分析师]
+- 语气：[例如：专业而亲切、浅白易明]
+
+网站应包括
+- 首页：用一两句介绍我，并附上我的照片
+- 每个项目各有一页：研究问题、我做了甚么、我的发现、我学到甚么
+- 我的履历，包括网页版及可下载的 PDF
+- 清楚的联络方式（电子邮件及 LinkedIn）
+
+与我合作的方式
+- 每项修改都以 GitHub pull request 提交，由我亲自检查并合并（merge）。未经我批准，绝不发布任何内容。
+- 在我合并之前，先给我看电脑版及手机版的预览截图。
+- 绝不虚构事实、结果、日期、成绩或职衔。如果你需要你没有的资料，请留下清楚标示的占位文字并问我。
+- 完全按照我提供的样子使用我的照片：不修图、不加滤镜、不作任何编辑。可以裁剪，但要先给我看。
+- 当我拿不定主意时，并排给我两至三个选择，并附上你的建议。
+- 保持代码简单（纯 HTML、CSS 及 JavaScript，不用建构工具），让我日后能看懂及自行修改。
+- 每一页都要在手机上运作良好、载入快速，并且无障碍：图片要有替代文字、颜色对比要足够、文字大小要易读。
+
+设计
+- 创作一个能反映我个人特色的原创设计。不要抄袭其他人的作品集。
+- 在建立任何东西之前，先提出几个风格方向，等我选择其中一个。</pre></div>
+      <p>「与我合作的方式」是最重要的部分。这些规则让你掌握主导权：没有你的批准就不会上线、不会有虚构内容，你的照片亦会保持原貌。</p>
+    </div>
+  </div>
+</section>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">04</span><p class="eyebrow plain">设计</p></aside>
+    <div class="case-body prose reveal">
+      <h2>选择你自己的设计方向</h2>
+      <p>不要要求「做一个像某某的网站」。请它给你几个选择，然后挑一个最像你的。在专案中用以下内容开始对话：</p>
+      <div class="prompt"><div class="prompt-head"><span>第一个提示</span><button type="button" class="copy-btn">复制</button></div><pre>我已把文件上传到仓库：[列出文件，例如 CV.pdf、poster.jpg、headshot.jpg、project-notes.txt]。
+
+请先阅读所有内容，然后为我的作品集提出三个不同的设计方向。每个方向请提供：
+- 名称，以及一句描述整体感觉的话
+- 字体配搭（一款用于标题，一款用于内文）
+- 由三至五种颜色组成的配色
+- 首页的版面安排
+
+暂时不要建立任何东西，我会从中选一个。</pre></div>
+      <p>选好方向后，请它建立第一个版本：</p>
+      <div class="prompt"><div class="prompt-head"><span>建立网站提示</span><button type="button" class="copy-btn">复制</button></div><pre>我们用第 [编号] 个方向。请建立网站的第一个版本：首页、每个项目各一页、履历页及联络部分。只使用我文件中的事实，需要我亲自撰写的地方请留下灰色占位文字。开一个 pull request，并给我看电脑版及手机版的截图。</pre></div>
+    </div>
+  </div>
+</section>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">05</span><p class="eyebrow plain">检查</p></aside>
+    <div class="case-body prose reveal">
+      <h2>每项修改上线前都要检查</h2>
+      <p>每项修改都会以 GitHub <strong>pull request</strong> 的形式送来。看看截图，有不妥的地方就要求修改，满意之后才按 <strong>Merge</strong>。网站会在一两分钟后更新。</p>
+      <p>这一点对我很重要。我的研究正是关于人们何时应该、何时不应该信任人工智能的建议，所以我也用同样的态度对待这个助手：它有用又快捷，但一定要经过检查。</p>
+    </div>
+  </div>
+</section>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">06</span><p class="eyebrow plain">修改</p></aside>
+    <div class="case-body prose reveal">
+      <h2>给予坦白而具体的意见</h2>
+      <p>我大部分时间都花在细节上。简短而具体的意见效果最好，附上问题的截图就更有帮助。以下是我说过的一些话：</p>
+      <ul>
+        <li>「这一页的留白感觉不对，收紧一点。」</li>
+        <li>「把这张照片裁到我双手下方，让我的脸大一点。」</li>
+        <li>「这个感觉太俗气，给我看三个比较素净的选择。」</li>
+        <li>「让这一页读起来更像一篇专业文章。」</li>
+      </ul>
+      <p>如果你说不出确切的问题，就说出你的感觉，并请它给你几个选择，通常这样就足够了。</p>
+    </div>
+  </div>
+</section>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">07</span><p class="eyebrow plain">测试</p></aside>
+    <div class="case-body prose reveal">
+      <h2>用手机检查</h2>
+      <p>大部分人都会用手机打开你的连结，所以每次修改后都用自己的手机打开网站，把看起来不对的地方截图下来。你也可以请 Claude 帮你检查：</p>
+      <div class="prompt"><div class="prompt-head"><span>手机检查提示</span><button type="button" class="copy-btn">复制</button></div><pre>请以手机宽度（约 390 像素）检查每一页。修正任何挤迫、溢出、被截断或太小难以阅读的地方，并给我看修改前后的截图。</pre></div>
+      <p>如果没有立即看到更新，请刷新页面，你的浏览器可能正在显示旧的缓存版本。</p>
+    </div>
+  </div>
+</section>
+<section class="case-section">
+  <div class="wrap case-grid">
+    <aside class="reveal"><span class="sec-num">08</span><p class="eyebrow plain">完成</p></aside>
+    <div class="case-body prose reveal">
+      <h2>亲自撰写个人部分</h2>
+      <p>反思、「我学到的」部分，以及任何关于你的内容，都应该用你自己的文字来写。请它列出尚未完成的部分：</p>
+      <div class="prompt"><div class="prompt-head"><span>收尾提示</span><button type="button" class="copy-btn">复制</button></div><pre>请逐页列出网站上仍然存在的所有占位文字，让我可以亲自撰写这些部分。</pre></div>
+      <p>亲自填写这些部分，再把每一页细读一次确保准确，然后分享你的连结。</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-section">
+  <div class="wrap">
+    <div class="btns"><a class="btn primary" href="index.html#board">浏览我的作品</a><a class="btn" href="index.html#contact">联络我</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <a class="brand" href="index.html" aria-label="Eve Smith, home"><svg class="monogram" viewBox="0 0 48 48" aria-hidden="true"><circle class="m-ring" cx="24" cy="24" r="23.1"/><text class="m-txt" x="24" y="30.4" text-anchor="middle" font-size="17">ES</text></svg><span>Eve Smith</span></a>
+    <span>&copy; 2026 Eve Smith · 伦敦</span>
+    <div class="foot-links">
+      <a class="ulink" href="cv.html">履历</a>
+      <a class="ulink" href="mailto:miss.e.smith2004@gmail.com">电子邮件</a>
+      <a class="ulink" href="https://www.linkedin.com/in/eve-smith-273a201a0/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="ulink" href="how-i-built-this.html">我如何建立这个网站</a>
+      <a class="ulink" href="#top">返回顶部 &uarr;</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

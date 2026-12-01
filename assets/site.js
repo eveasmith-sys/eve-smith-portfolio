@@ -89,8 +89,14 @@
   document.querySelectorAll('.prompt .copy-btn').forEach(function (b) {
     b.addEventListener('click', function () {
       var t = b.closest('.prompt').querySelector('pre').innerText;
-      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
+      var lab = b.textContent, zh = /^zh/.test(document.documentElement.lang);
+      var done = function () { b.textContent = zh ? (document.documentElement.lang === 'zh-Hans' ? '已复制' : '已複製') : 'Copied'; setTimeout(function () { b.textContent = lab; }, 1600); };
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () {}); 
     });
+  });
+
+  // Close the language menu when tapping elsewhere
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
   });
 })();
