@@ -844,3 +844,6 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
 :lang(zh) body { line-height: 1.75; }
 :lang(zh) em { font-style: normal; }
 :lang(zh) .kicker, :lang(zh) .eyebrow { letter-spacing: .08em; }
+/* Dissertation card: the two task images on their own, no tinted mat */
+.lead-img.tasks { background: none; border-radius: 0; aspect-ratio: auto; overflow: visible; }
+.lead-img.tasks img { height: auto; border-radius: 6px; }
