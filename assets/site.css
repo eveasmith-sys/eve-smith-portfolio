@@ -847,3 +847,10 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
 /* Dissertation card: the two task images on their own, no tinted mat */
 .lead-img.tasks { background: none; border-radius: 0; aspect-ratio: auto; overflow: visible; }
 .lead-img.tasks img { height: auto; border-radius: 6px; }
+/* Summer school page */
+.hl-title { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.1; margin: 10px 0 18px; }
+.hl-title em { font-style: italic; color: var(--teal); font-weight: 400; }
+.bear-photo { margin: 24px 0 0; max-width: 240px; }
+.bear-photo .zoom img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-sm); }
+.bear-photo figcaption { font-size: .82rem; color: var(--muted); margin-top: 8px; }
+@media (max-width: 720px) { .bear-photo { max-width: 60%; } }
