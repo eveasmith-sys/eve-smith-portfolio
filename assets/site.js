@@ -99,4 +99,23 @@
   document.addEventListener('click', function (e) {
     document.querySelectorAll('.lang-menu[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
   });
+
+  // Slide decks: arrows, keyboard and a slide counter on a swipeable track
+  document.querySelectorAll('.deck').forEach(function (deck) {
+    var track = deck.querySelector('.deck-track');
+    var slides = track.children, n = slides.length;
+    var prev = deck.querySelector('.prev'), next = deck.querySelector('.next');
+    var count = deck.querySelector('.deck-count b');
+    var cur = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+    var go = function (i) { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: i * track.clientWidth }); };
+    var update = function () { var i = cur(); count.textContent = i + 1; prev.disabled = i === 0; next.disabled = i === n - 1; };
+    prev.addEventListener('click', function () { go(cur() - 1); });
+    next.addEventListener('click', function () { go(cur() + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur() - 1); }
+    });
+    var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); });
+    update();
+  });
 })();
