@@ -27,6 +27,29 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  /* Phones: fold the page links into a Menu button */
+  var nav = document.querySelector('.topbar nav');
+  if (bar && nav) {
+    var links = Array.prototype.filter.call(nav.children, function (el) { return el.tagName === 'A'; });
+    if (links.length) {
+      var navBox = document.createElement('div');
+      navBox.className = 'nav-links'; navBox.id = 'nav-links';
+      nav.insertBefore(navBox, links[0]);
+      links.forEach(function (l) { navBox.appendChild(l); });
+      var lang = root.lang, word = lang === 'zh-Hant' ? '選單' : lang === 'zh-Hans' ? '菜单' : 'Menu';
+      var mb = document.createElement('button');
+      mb.type = 'button'; mb.className = 'menu-btn';
+      mb.setAttribute('aria-controls', 'nav-links'); mb.setAttribute('aria-expanded', 'false');
+      mb.innerHTML = '<svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>' + word + '</span>';
+      nav.insertBefore(mb, navBox);
+      var setOpen = function (on) { bar.classList.toggle('menu-open', on); mb.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+      mb.addEventListener('click', function () { setOpen(mb.getAttribute('aria-expanded') !== 'true'); });
+      navBox.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+      document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    }
+  }
+
   /* Fade sections in as they scroll into view */
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
