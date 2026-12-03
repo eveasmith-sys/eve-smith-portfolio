@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup C · Fibres · Eve Smith</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Option C · Fibres: the boldest. Wide display type over a living field of brain-fibre lines that bends as you scroll ===== */
+:root {
+  --bg: #f3f1ec; --panel: rgba(243, 241, 236, .86); --ink: #121514; --muted: #59605d; --rule: #c9c5bb;
+  --coral: #e0603f; --teal: #2f6f6a;
+  --bg-ink: #2f6f6a; --bg-accent: #e0603f; --bg-accent-2: #121514; --bg-alpha: .2;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] { --bg: #0c0f0f; --panel: rgba(12, 15, 15, .82); --ink: #eeebe4; --muted: #9aa29f; --rule: #2a312f; --coral: #ff8b6b; --teal: #74bdb2; --bg-ink: #74bdb2; --bg-accent: #ff8b6b; --bg-accent-2: #eeebe4; --bg-alpha: .2; color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0c0f0f; --panel: rgba(12, 15, 15, .82); --ink: #eeebe4; --muted: #9aa29f; --rule: #2a312f; --coral: #ff8b6b; --teal: #74bdb2; --bg-ink: #74bdb2; --bg-accent: #ff8b6b; --bg-accent-2: #eeebe4; --bg-alpha: .2; color-scheme: dark; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); font-stretch: 100%; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.bg-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.panel { background: var(--panel); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+/* top */
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 10; background: var(--panel); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+.brand { font-weight: 800; font-stretch: 125%; letter-spacing: .02em; text-transform: uppercase; font-size: .95rem; }
+.nav { display: flex; gap: 6px; }
+.nav a, .nav button { border: 1px solid var(--ink); border-radius: 999px; padding: 6px 14px; font: 500 .85rem var(--sans); background: var(--panel); color: var(--ink); cursor: pointer; }
+.nav a:hover, .nav button:hover { background: var(--ink); color: var(--bg); }
+
+/* hero: full screen */
+.hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 96px 0 34px; }
+.hero .wrap { width: 100%; }
+.hero h1 { font-weight: 850; font-stretch: 125%; text-transform: uppercase; font-size: clamp(3.4rem, 10.5vw, 9.6rem); line-height: .84; letter-spacing: -.02em; margin: 0; }
+.hero h1 span { display: block; }
+.hero h1 .o { -webkit-text-stroke: 2px var(--ink); color: transparent; }
+.hero-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 28px; align-items: end; margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--ink); }
+.hero-row p { margin: 0; }
+.deck { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.4; font-weight: 400; }
+.cta { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--ink); border-radius: 999px; padding: 12px 20px; font-weight: 600; font-size: .95rem; transition: background .2s, color .2s; }
+.btn.primary { background: var(--coral); border-color: var(--coral); color: #fff; }
+.btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.scan { margin: 0; position: absolute; right: 24px; top: 92px; width: min(26vw, 300px); aspect-ratio: 3/4; border-radius: 50% 50% 8px 8px / 38% 38% 8px 8px; overflow: hidden; border: 1px solid var(--ink); background: radial-gradient(120% 90% at 50% 20%, color-mix(in srgb, var(--teal) 30%, var(--bg)), var(--bg)); }
+.scan img { position: absolute; bottom: 0; left: 50%; width: 100%; transform: translateX(-50%) translateY(calc(var(--sy, 0) * .08px)); }
+.scan::after { content: ""; position: absolute; left: 0; right: 0; height: 30%; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--coral) 22%, transparent), transparent); animation: sweep 5.5s cubic-bezier(.45,0,.55,1) infinite; }
+@keyframes sweep { 0% { top: -30%; } 60%, 100% { top: 100%; } }
+.scan-cap { position: absolute; right: 24px; top: calc(92px + min(26vw, 300px) * 4 / 3 + 8px); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2fbf7a; margin-right: 6px; animation: blink 2.4s infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+
+/* work */
+.sec { padding: 90px 0; }
+.sec-title { font-weight: 850; font-stretch: 125%; text-transform: uppercase; font-size: clamp(2.6rem, 8vw, 7rem); line-height: .86; margin: 0 0 30px; }
+.sec-title .o { -webkit-text-stroke: 1.5px var(--ink); color: transparent; }
+.work { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.card { border: 1px solid var(--ink); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; background: var(--panel); }
+.card:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 8px 10px 0 var(--coral); }
+.card .img { aspect-ratio: 16/10; overflow: hidden; border-bottom: 1px solid var(--ink); background: #fff; }
+.card .img img { width: 100%; height: 100%; object-fit: cover; }
+.card .txt { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card h3 { margin: 0; font-weight: 700; font-stretch: 110%; font-size: 1.3rem; line-height: 1.12; }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.card.lead { grid-column: span 7; }
+.card.lead .img { aspect-ratio: auto; display: flex; align-items: center; }
+.card.lead .img img { height: auto; object-fit: contain; }
+.card.lead h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.card.s5 { grid-column: span 5; }
+.card.s4 { grid-column: span 3; }
+.card.s4 h3 { font-size: 1.08rem; }
+
+/* about */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.about .box { border: 1px solid var(--ink); border-radius: 14px; padding: 26px; }
+.about .big { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 500; line-height: 1.2; margin: 0 0 16px; font-stretch: 100%; }
+.about .big em { font-style: normal; color: var(--coral); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li { border: 1px solid var(--ink); border-radius: 999px; padding: 6px 12px; font-size: .9rem; }
+.chips li b { font-family: var(--mono); font-weight: 400; font-size: .7rem; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+
+/* contact */
+.contact { padding: 80px 0 60px; text-align: center; }
+.contact h2 { font-weight: 850; font-stretch: 125%; text-transform: uppercase; font-size: clamp(3.4rem, 13vw, 12rem); line-height: .84; margin: 0 0 28px; }
+.contact h2 .o { -webkit-text-stroke: 2px var(--ink); color: transparent; }
+.contact .cta { justify-content: center; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; padding: 20px 24px 30px; flex-wrap: wrap; }
+
+/* motion */
+.rv { opacity: 0; transform: translateY(30px) scale(.985); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; }
+.wide { transition: opacity 1s, font-stretch 1.4s cubic-bezier(.2,.7,.2,1), letter-spacing 1.4s cubic-bezier(.2,.7,.2,1); }
+.wide.rv { transform: none; font-stretch: 62%; letter-spacing: -.04em; }
+.wide.rv.in { font-stretch: 125%; letter-spacing: -.02em; }
+.drift { transform: translateX(calc(var(--sy, 0) * -0.12px)); }
+
+@media (max-width: 860px) {
+  .nav a { display: none; }
+  .hero { min-height: auto; padding-top: 84px; }
+  .scan { position: relative; right: auto; top: auto; width: 132px; margin: 0 24px 12px; }
+  .scan-cap { position: static; display: block; margin: 0 24px 18px; }
+  .hero h1 { font-size: 15.5vw; }
+  .hero-row { grid-template-columns: 1fr; gap: 16px; }
+  .work { grid-template-columns: 1fr; }
+  .card.lead, .card.s5, .card.s4 { grid-column: auto; }
+  .card { flex-direction: row; }
+  .card .img { width: 38%; flex: none; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--ink); }
+  .card.lead { flex-direction: column; }
+  .card.lead .img { width: auto; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .card p { display: none; }
+  .card.lead p { display: block; }
+  .card h3, .card.s4 h3 { font-size: 1.02rem; }
+  .card .txt { padding: 12px 14px; }
+  .about { grid-template-columns: 1fr; }
+  .sec { padding: 60px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .wide.rv { font-stretch: 125%; letter-spacing: -.02em; } .scan::after, .dot { animation: none; } .scan img, .drift { transform: translateX(-50%); } .drift { transform: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body data-bg="fibres">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Eve Smith</a>
+    <nav class="nav"><a href="#">CV</a><a href="#work">Research</a><a href="#contact">Contact</a><button type="button" data-toggle-theme>Light / Dark</button></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <figure class="scan rv" style="--d:.2s"><img src="../images/eve-cutout.png" alt="Portrait of Eve Smith" width="725" height="966"></figure>
+  <span class="scan-cap mono rv" style="--d:.3s"><span class="dot"></span>Open to roles · London</span>
+  <div class="wrap">
+    <p class="mono rv">Portfolio · Cognitive and clinical neuroscience · Research and data</p>
+    <h1 class="wide rv"><span>Eve</span><span class="o">Smith</span></h1>
+    <div class="hero-row panel rv" style="--d:.15s">
+      <p class="mono">BSc Cognitive and Clinical Neuroscience (2:1)<br>University of Westminster</p>
+      <p class="deck">Exploring how people make decisions with AI, where healthcare, social psychology and the neuroscience of cognition meet.</p>
+      <div class="cta"><a class="btn primary" href="#">View my CV</a><a class="btn" href="#work">My work ↓</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="work">
+  <div class="wrap">
+    <h2 class="sec-title wide rv drift">Selected <span class="o">work</span></h2>
+    <div class="work">
+      <a class="card lead rv" href="#"><span class="img"><img src="../images/cover-diss-tasks.png" alt="Two task images from my dissertation experiment" width="732" height="355"></span><span class="txt"><span class="mono">● Pinned · Dissertation · 2026</span><h3>Trust and automation bias in AI-assisted neuroimaging</h3><p>A 112-person behavioural experiment on when people trust AI advice about brain scans, and when they catch its mistakes.</p></span></a>
+      <a class="card s5 rv" style="--d:.1s" href="#"><span class="img"><img src="../images/cover-grad.jpg" alt=""></span><span class="txt"><span class="mono">News · Nov 2026</span><h3>Graduated with a 2:1 in Cognitive and Clinical Neuroscience</h3><p>BPS-accredited BSc from the University of Westminster.</p></span></a>
+      <a class="card s4 rv" href="#"><span class="img"><img src="../images/doc-cv.jpg" alt="" style="object-position:top"></span><span class="txt"><span class="mono">CV · Nov 2026</span><h3>My CV</h3></span></a>
+      <a class="card s4 rv" style="--d:.08s" href="#"><span class="img"><img src="../images/doc-selfeff.jpg" alt=""></span><span class="txt"><span class="mono">Data science · 2025</span><h3>Emotional self-efficacy under stress</h3></span></a>
+      <a class="card s4 rv" style="--d:.16s" href="#"><span class="img"><img src="../images/cover-grant.jpg" alt=""></span><span class="txt"><span class="mono">Grant proposal · 2025</span><h3>How the brain weighs AI versus human advice</h3></span></a>
+      <a class="card s4 rv" style="--d:.24s" href="#"><span class="img"><img src="../images/cover-cuhk.jpg" alt=""></span><span class="txt"><span class="mono">Experience · 2025</span><h3>Summer school in Hong Kong</h3></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <h2 class="sec-title wide rv drift">About <span class="o">me</span></h2>
+    <div class="about">
+      <div class="box panel rv">
+        <p class="big">I want to understand how people decide whether to <em>trust</em> the information and tools in front of them, especially when the stakes are clinical.</p>
+        <p style="margin:0">I am a Cognitive and Clinical Neuroscience graduate from the University of Westminster (BPS-accredited BSc, 2:1, 2026), most interested in where AI in healthcare, social psychology and the neuroscience of decision-making meet.</p>
+      </div>
+      <div class="box panel rv" style="--d:.1s">
+        <p class="mono" style="margin:0 0 14px">Off the page</p>
+        <ul class="chips">
+          <li><b>Based</b>East London</li><li><b>Court</b>LVA volleyball league</li><li><b>Whistle</b>Volleyball England referee</li><li><b>Abroad</b>Hong Kong, 2025</li><li><b>Camera</b>Sports photography</li><li><b>Code</b>Builds websites on GitHub</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="wide rv">Let's <span class="o">talk</span></h2>
+    <div class="cta rv" style="--d:.15s"><a class="btn primary" href="#">Email me</a><a class="btn panel" href="#">LinkedIn ↗</a></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap mono"><span>© 2026 Eve Smith · London</span><span>Mockup C · Fibres</span></div></footer>
+<script src="motion.js"></script>
+</body>
+</html>
