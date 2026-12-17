@@ -24,10 +24,10 @@
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@300;400;500;600&amp;family=Jost:ital,wght@0,300..800;1,300..600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261217c">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@300;400;500;600&amp;family=Jost:ital,wght@0,300..800;1,300..600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=20261217d">
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
-<script src="assets/site.js?v=20261217c" defer></script>
+<script src="assets/site.js?v=20261217d" defer></script>
 </head>
 <body id="top">
 <div class="page-loader" aria-hidden="true"></div>
@@ -39,80 +39,51 @@
   </div>
 </header>
 
-<main>
-<header class="simple-home">
-<h1 class="s-name">Eve Smith</h1>
-<figure class="s-photo"><img src="images/eve-beach.jpg" alt="Eve Smith on a beach, shading her eyes from the sun" width="931" height="1007"></figure>
-<div class="s-intro prose">
-<p>Hello! I'm a cognitive and clinical neuroscience graduate exploring how people make decisions with AI, where healthcare, social psychology and the neuroscience of cognition meet.</p>
-<p>I studied at the University of Westminster (BPS-accredited BSc, 2:1, 2026). My <a href="dissertation.html">dissertation</a> tested whether people over-trust AI advice when judging brain-scan-style images, and found that uncertainty mattered more than whether the advice came from AI or a person.</p>
-<p>My <a href="poster.html">grant proposal poster</a> took the same question into the brain, and in my <a href="emotion-research.html">data science project</a> I analysed survey data on emotional self-efficacy and how people feel under stress.</p>
-<p>Outside research I play in the LVA volleyball league, referee for Volleyball England, take sports photos, and spent the summer of 2025 at a <a href="summer-school.html">summer school in Hong Kong</a>.</p>
-<p class="s-status">Open to research, clinical research and data roles in London.</p>
-</div>
+<main class="hp">
+<header class="hp-hero">
+<div>
+<p class="hp-hello"><b>print</b>("Hello, world")</p>
+<h1 class="hp-name">Eve Smith</h1>
+<p class="hp-role">Cognitive and Clinical Neuroscience graduate · Research · Data</p>
+<p class="hp-intro">Exploring how people make decisions with AI, where healthcare, social psychology and the neuroscience of cognition meet. BPS-accredited BSc (2:1) from the University of Westminster.</p>
 <div class="btns">
-<a class="btn primary" href="cv.html">View my CV</a>
-<a class="btn" href="#contact">Get in touch</a>
+<a class="btn primary" href="#contact">Contact</a>
+<a class="btn" href="cv.html">View my CV</a>
 </div>
+</div>
+<figure class="hp-photo"><img src="images/eve-intro.jpg" alt="Portrait of Eve Smith" width="900" height="1200"></figure>
 </header>
-<section id="board" class="simple-sec">
-<h2>Work and updates</h2>
-<ul class="s-cards">
-<li><a class="s-card" href="dissertation.html">
-<span class="s-img contain"><img src="images/cover-diss-tasks.png" alt="Two task images from my dissertation experiment: the same brain-scan-style image with advice labelled as AI and as human" width="732" height="355"></span>
-<span class="s-body"><span class="s-title">My dissertation: trust and automation bias in AI-assisted neuroimaging</span><span class="s-src">Dissertation · 2025 – 2026</span><span class="s-dek">A 112-person behavioural experiment on when people trust AI advice about brain scans, and when they catch its mistakes.</span></span>
-</a></li>
-<li><a class="s-card" href="cv.html">
-<span class="s-img doc"><img src="images/doc-cv.jpg" alt="The first page of my CV" loading="lazy" width="910" height="1287"></span>
-<span class="s-body"><span class="s-title">My CV</span><span class="s-src">Updated November 2026</span><span class="s-dek">Research, work experience, education and skills, including my role as PA to a CEO supporting HR administration.</span></span>
-</a></li>
-<li><a class="s-card" href="graduation.html">
-<span class="s-img"><img src="images/cover-grad.jpg" alt="Me in my graduation gown by the Houses of Parliament" loading="lazy" width="800" height="450"></span>
-<span class="s-body"><span class="s-title">Graduated with a 2:1 in Cognitive and Clinical Neuroscience</span><span class="s-src">News · November 2026</span><span class="s-dek">BPS-accredited BSc from the University of Westminster, meeting the Graduate Basis for Chartered Membership.</span></span>
-</a></li>
-<li><a class="s-card" href="emotion-research.html">
-<span class="s-img doc"><img src="images/doc-selfeff.jpg" alt="My self-efficacy research poster" loading="lazy" width="1000" height="708"></span>
-<span class="s-body"><span class="s-title">Does emotional self-efficacy predict how we feel under stress?</span><span class="s-src">Data science poster · November 2025</span><span class="s-dek">A data science poster and capstone report on emotional confidence, regulation strategies and stress, using survey data from 931 people.</span></span>
-</a></li>
-<li><a class="s-card" href="poster.html">
-<span class="s-img"><img src="images/cover-grant.jpg" alt="Me with my grant proposal poster" loading="lazy" width="800" height="450"></span>
-<span class="s-body"><span class="s-title">Grant proposal: how the brain weighs AI versus human advice</span><span class="s-src">Grant proposal poster · November 2025</span><span class="s-dek">A proposed fMRI and eye-tracking study on the neural and attentional mechanisms behind trust in AI advice.</span></span>
-</a></li>
-<li><a class="s-card" href="summer-school.html">
-<span class="s-img"><img src="images/cover-cuhk.jpg" alt="Me at the CUHK International Summer School 2025" loading="lazy" width="800" height="450"></span>
-<span class="s-body"><span class="s-title">Summer school at the Chinese University of Hong Kong</span><span class="s-src">Experience · Summer 2025</span><span class="s-dek">Funded by the Turing Scheme to study Traditional Chinese Medicine in Hong Kong.</span></span>
-</a></li>
+<p class="hp-statement">I want to understand how people decide whether to trust the information and tools in front of them, especially when the stakes are clinical.</p>
+<section id="contact" class="hp-sec">
+<h2>Keep in touch</h2>
+<div class="hp-touch">
+<a href="mailto:miss.e.smith2004@gmail.com"><span class="t">Email</span><span class="d">miss.e.smith2004@gmail.com</span></a>
+<a href="https://www.linkedin.com/in/eve-smith-273a201a0/" target="_blank" rel="noopener"><span class="t">LinkedIn</span><span class="d">Eve Smith</span></a>
+<a href="cv.html"><span class="t">CV</span><span class="d">Updated November 2026</span></a>
+</div>
+</section>
+<section id="board" class="hp-sec">
+<h2>Research and projects</h2>
+<ul class="hp-rows">
+<li><a class="hp-row" href="dissertation.html"><span class="hp-row-top"><span class="t">Trust and automation bias in AI-assisted neuroimaging</span><span class="date">2025 – 2026</span></span><span class="src">Dissertation · Supervisor: Dr Karen Bunday</span><span class="d">A 112-person behavioural experiment on when people trust AI advice about brain scans, and when they catch its mistakes.</span></a></li>
+<li><a class="hp-row" href="poster.html"><span class="hp-row-top"><span class="t">Grant proposal: how the brain weighs AI versus human advice</span><span class="date">Nov 2025</span></span><span class="src">Poster · Grant proposal</span><span class="d">A proposed fMRI and eye-tracking study on the neural and attentional mechanisms behind trust in AI advice.</span></a></li>
+<li><a class="hp-row" href="emotion-research.html"><span class="hp-row-top"><span class="t">Does emotional self-efficacy predict how we feel under stress?</span><span class="date">Nov 2025</span></span><span class="src">Poster · Data science</span><span class="d">A data science poster and capstone report on emotional confidence, regulation strategies and stress, using survey data from 931 people.</span></a></li>
+<li><a class="hp-row" href="summer-school.html"><span class="hp-row-top"><span class="t">Summer school at the Chinese University of Hong Kong</span><span class="date">Summer 2025</span></span><span class="src">Experience · Turing Scheme</span><span class="d">Funded by the Turing Scheme to study Traditional Chinese Medicine in Hong Kong.</span></a></li>
+<li><a class="hp-row" href="graduation.html"><span class="hp-row-top"><span class="t">Graduated with a 2:1 in Cognitive and Clinical Neuroscience</span><span class="date">Nov 2026</span></span><span class="src">News · University of Westminster</span><span class="d">BPS-accredited BSc, meeting the Graduate Basis for Chartered Membership.</span></a></li>
 </ul>
 </section>
-<section id="contact" class="s-contact">
-<h2>Let's talk</h2>
-<p class="prose">I'm open to research, clinical research and data roles in London, and I'd be glad to hear from you. You can <a href="mailto:miss.e.smith2004@gmail.com">email me</a> or find me on <a href="https://www.linkedin.com/in/eve-smith-273a201a0/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+<section class="hp-sec">
+<h2>Skills and tools</h2>
+<p class="hp-sub">Research</p>
+<ul class="hp-chips"><li>Experimental design</li><li>Survey design</li><li>Clinical research</li><li>Human–AI interaction</li><li>Decision-making research</li><li>Ethics and preregistration</li></ul>
+<p class="hp-sub">Data and tools</p>
+<ul class="hp-chips"><li>Python (NumPy)</li><li>R</li><li>SPSS</li><li>Jamovi</li><li>Gorilla</li><li>ANOVA, regression, GEE</li></ul>
 </section>
-<section class="s-links" aria-label="Links">
-<h3>Links</h3>
-<ul>
-<li><a href="cv.html">My CV</a> <span class="s-note">(or <a href="eve-smith-cv.pdf">download the PDF</a>)</span></li>
-<li><a href="mailto:miss.e.smith2004@gmail.com">Email me</a></li>
-<li><a href="https://www.linkedin.com/in/eve-smith-273a201a0/" target="_blank" rel="noopener">LinkedIn</a></li>
-<li><a href="how-i-built-this.html">How I built this site</a></li>
-</ul>
-<h3>Research</h3>
-<ul>
-<li><a href="dissertation.html">Trust and automation bias in AI-assisted neuroimaging</a> <span class="s-note">(dissertation)</span></li>
-<li><a href="poster.html">How the brain weighs AI versus human advice</a> <span class="s-note">(grant proposal poster)</span></li>
-<li><a href="emotion-research.html">Does emotional self-efficacy predict how we feel under stress?</a> <span class="s-note">(data science poster)</span></li>
-</ul>
-<h3>Experience</h3>
-<ul>
-<li><a href="graduation.html">Graduating from the University of Westminster</a></li>
-<li><a href="summer-school.html">Summer school at the Chinese University of Hong Kong</a></li>
-</ul>
-<h3>Other languages</h3>
-<ul>
-<li><a href="zh-hant/index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
-<li><a href="zh-hans/index.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
-</ul>
+<section class="hp-sec hp-about">
+<h2>Outside research</h2>
+<p>I play in the LVA volleyball league, referee for Volleyball England and take sports photos. I also build websites on GitHub, including <a href="how-i-built-this.html">this one</a>.</p>
 </section>
+<div class="hp-end"></div>
 </main>
 
 <footer class="site-foot">
