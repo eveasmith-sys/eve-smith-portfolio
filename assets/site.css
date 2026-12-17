@@ -1164,3 +1164,6 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -0.01em; }
 .term-prize img { display: block; width: min(320px, 100%); height: auto; border-radius: 8px; }
 .term-prize figcaption { color: #9bd49b; margin-top: 6px; white-space: normal; text-indent: 0; }
 @media (max-width: 720px) { .term-input { font-size: 16px; } }
+/* Smaller, centred portrait */
+.hp-photo { width: 100%; max-width: 280px; justify-self: center; }
+@media (max-width: 720px) { .hp-photo { width: 52%; max-width: 220px; margin: 0 auto; } }
