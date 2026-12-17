@@ -22,7 +22,7 @@
   /* Type out the print(eve) code card, one line at a time, when it scrolls into view */
   var term = document.querySelector('.term');
   if (term && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    var lines = term.querySelectorAll('.ln');
+    var lines = term.querySelectorAll('.code > .ln');
     term.classList.add('typing');
     var tio = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return;
@@ -30,6 +30,122 @@
       lines.forEach(function (l, i) { setTimeout(function () { l.classList.add('shown'); }, 180 + i * 140); });
     }, { threshold: 0.25 });
     tio.observe(term);
+  }
+
+  /* A tiny Python-style console in the code card. It only understands a few
+     things (reading values from the eve dictionary), and says so honestly. */
+  var tin = document.getElementById('term-input');
+  if (tin) {
+    var EVE = {
+      name: 'Eve Smith',
+      degree: 'BSc Cognitive and Clinical Neuroscience, 2:1 (2026)',
+      university: 'University of Westminster (BPS-accredited)',
+      interests: ['trust in AI', 'decision-making', 'clinical research'],
+      methods: ['experimental design', 'survey design', 'ethics and preregistration'],
+      tools: ['Python', 'R', 'SPSS', 'Jamovi', 'Gorilla'],
+      stats: ['ANOVA', 'regression', 'GEE'],
+      languages: { English: 'native', Mandarin: 'HSK 2' },
+      open_to: ['research', 'clinical research', 'data'],
+      based_in: 'East London'
+    };
+    var out = document.querySelector('.term-out');
+    var KEYS = function (o) { return Object.keys(o); };
+    function repr(v) {
+      if (typeof v === 'string') return "'" + v.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
+      if (typeof v === 'number') return String(v);
+      if (v && v.__keys) return 'dict_keys([' + v.__keys.map(repr).join(', ') + '])';
+      if (Array.isArray(v)) return '[' + v.map(repr).join(', ') + ']';
+      if (v && typeof v === 'object') return '{' + KEYS(v).map(function (k) { return repr(k) + ': ' + repr(v[k]); }).join(', ') + '}';
+      return 'None';
+    }
+    function PyErr(msg) { this.msg = msg; }
+    function evalExpr(src) {
+      src = src.trim();
+      var m = src.match(/^len\((.*)\)$/);
+      if (m) {
+        var v = evalExpr(m[1]);
+        if (typeof v === 'string' || Array.isArray(v)) return v.length;
+        if (v && v.__keys) return v.__keys.length;
+        if (v && typeof v === 'object') return KEYS(v).length;
+        throw new PyErr("TypeError: object of type 'int' has no len()");
+      }
+      m = src.match(/^([A-Za-z_]\w*)/);
+      if (!m) throw new PyErr('SyntaxError: invalid syntax');
+      if (m[1] !== 'eve') throw new PyErr("NameError: name '" + m[1] + "' is not defined");
+      var cur = EVE, rest = src.slice(3).trim();
+      while (rest) {
+        var a;
+        if ((a = rest.match(/^\[\s*(["'])(.*?)\1\s*\]/))) {
+          if (Array.isArray(cur) || typeof cur !== 'object') throw new PyErr('TypeError: list indices must be integers or slices, not str');
+          if (!(a[2] in cur)) throw new PyErr("KeyError: '" + a[2] + "'");
+          cur = cur[a[2]];
+        } else if ((a = rest.match(/^\[\s*(-?\d+)\s*\]/))) {
+          if (!Array.isArray(cur) && typeof cur !== 'string') throw new PyErr('KeyError: ' + a[1]);
+          var i = parseInt(a[1], 10); if (i < 0) i += cur.length;
+          if (i < 0 || i >= cur.length) throw new PyErr((typeof cur === 'string' ? 'IndexError: string' : 'IndexError: list') + ' index out of range');
+          cur = cur[i];
+        } else if ((a = rest.match(/^\.keys\(\)/)) && cur && typeof cur === 'object' && !Array.isArray(cur)) {
+          cur = { __keys: KEYS(cur) };
+        } else if ((a = rest.match(/^\.get\(\s*(["'])(.*?)\1\s*\)/)) && cur && typeof cur === 'object' && !Array.isArray(cur)) {
+          cur = (a[2] in cur) ? cur[a[2]] : null;
+        } else if ((a = rest.match(/^\.(upper|lower)\(\)/)) && typeof cur === 'string') {
+          cur = a[1] === 'upper' ? cur.toUpperCase() : cur.toLowerCase();
+        } else if ((a = rest.match(/^\.(\w+)/))) {
+          var t = typeof cur === 'string' ? 'str' : Array.isArray(cur) ? 'list' : 'dict';
+          throw new PyErr("AttributeError: '" + t + "' object has no attribute '" + a[1] + "'");
+        } else {
+          throw new PyErr('SyntaxError: invalid syntax');
+        }
+        rest = rest.slice(a[0].length).trim();
+      }
+      return cur;
+    }
+    function line(text, cls) {
+      var d = document.createElement('div');
+      d.className = 'ln' + (cls ? ' ' + cls : '');
+      d.textContent = text;
+      out.appendChild(d);
+      return d;
+    }
+    var won = false;
+    function prize() {
+      if (won) return; won = true;
+      var f = document.createElement('figure');
+      f.className = 'term-prize';
+      f.innerHTML = '<img src="images/grad-vb1.jpg" alt="Eve with the Westminster Dragons volleyball team" width="1000" height="1000"><figcaption># Unlocked! Me with the Westminster Dragons volleyball team.</figcaption>';
+      out.appendChild(f);
+    }
+    var HELP = [
+      '# This is a tiny console: it can read the eve dictionary above.',
+      '# Try: eve["tools"]   eve.keys()   len(eve["tools"])   print(eve["name"])',
+      '# Lists start at index 0, so eve["stats"][0] is the first stat.',
+      '# clear() wipes the screen.'
+    ];
+    tin.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      var src = tin.value.trim();
+      tin.value = '';
+      line('>>> ' + src, 'echo');
+      if (!src) return;
+      if (src === 'clear()') { out.innerHTML = ''; won = false; return; }
+      if (src === 'help()' || src === 'help') { HELP.forEach(function (h) { line(h, 'cm'); }); return; }
+      if (/(^|[^=!<>])=($|[^=])/.test(src) || /^(import|def|for|while|if|class)\b/.test(src)) {
+        line("# Sorry, this mini console can only read the eve dictionary, not run full Python. Type help()", 'cm');
+        return;
+      }
+      var isPrint = false, m = src.match(/^print\((.*)\)$/);
+      if (m) { isPrint = true; src = m[1]; }
+      try {
+        var v = evalExpr(src);
+        if (v === null && !isPrint) { /* None prints nothing in the console */ }
+        else line(isPrint && typeof v === 'string' ? v : repr(v), 'out');
+        if (v === EVE.tools[0] && /tools["']\s*\]\s*\[\s*(0|-5)\s*\]/.test(src)) prize();
+      } catch (err) {
+        if (err instanceof PyErr) line(err.msg, 'err'); else throw err;
+      }
+      tin.scrollIntoView({ block: 'nearest' });
+    });
   }
 
   /* Sticky nav shrinks on scroll */

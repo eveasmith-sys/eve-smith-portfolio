@@ -1149,9 +1149,18 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -0.01em; }
 .term-cmds a:hover { border-color: #e9e6dc; }
 .term .cursor { display: inline-block; width: .6em; height: 1.05em; background: #e9e6dc; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.js .term.typing .ln { visibility: hidden; }
-.js .term.typing .ln.shown { visibility: visible; }
+.js .term.typing .code > .ln { visibility: hidden; }
+.js .term.typing .code > .ln.shown { visibility: visible; }
 @media (max-width: 720px) {
   .term { padding: 18px 16px 16px; font-size: .78rem; }
   .term { font-size: .72rem; line-height: 1.65; }
 }
+.term .cm { color: #6f7590; }
+.term .err { color: #ef8f8f; }
+.term .ln.in { display: flex; gap: 1ch; padding-left: 0; text-indent: 0; }
+.term-input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; padding: 0; color: #e9e6dc; font: inherit; caret-color: #e9e6dc; }
+.term-input::placeholder { color: #4a5070; }
+.term-prize { margin: 10px 0 6px; }
+.term-prize img { display: block; width: min(320px, 100%); height: auto; border-radius: 8px; }
+.term-prize figcaption { color: #9bd49b; margin-top: 6px; white-space: normal; text-indent: 0; }
+@media (max-width: 720px) { .term-input { font-size: 16px; } }
