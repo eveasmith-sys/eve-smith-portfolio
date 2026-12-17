@@ -1218,3 +1218,17 @@ h1 em, h2 em, h3 em, .cv-hero h1 em, .case-hero h1 em, .sec-head h2 em { font-st
   .rep-count { display: none; }
 }
 .rep-img.fit { background: #e4efec; } .rep-img.fit img { object-fit: contain; }
+
+/* Simple opening (Dec 2026): square photo, centred name, role and buttons; longer words moved to About */
+.hp-hero.hp-simple { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; padding: 48px 0 8px; }
+.hp-hero.hp-simple .hp-photo { order: -1; width: 100%; max-width: 240px; margin: 0 auto; }
+.hp-hero.hp-simple .hp-photo img { border-radius: 0; }
+.hp-hero.hp-simple .hp-name { margin: 0 0 8px; }
+.hp-hero.hp-simple .hp-role { margin: 0 auto 20px; }
+.hp-hero.hp-simple .btns { justify-content: center; }
+.hp-about .hp-statement { margin: 0 0 16px; color: var(--ink); max-width: 36ch; }
+.hp-about .hp-intro { margin: 0; max-width: 60ch; }
+@media (max-width: 720px) {
+  .hp-hero.hp-simple { padding-top: 24px; gap: 16px; }
+  .hp-hero.hp-simple .hp-photo { width: 52%; max-width: 200px; }
+}
