@@ -1023,3 +1023,42 @@ h1, h2, h3 { font-weight: 500; letter-spacing: 0; }
   .simple-sec { padding-top: 56px; }
 }
 .simple-home .s-intro p, .s-contact p { hyphens: manual; -webkit-hyphens: manual; }
+
+/* ---- Phone menu + phone layout for the simple theme ---- */
+.nav-links { display: contents; }
+.menu-btn { display: none; }
+@media (max-width: 720px) {
+  .topbar nav { gap: 6px; }
+  .menu-btn {
+    display: inline-flex; align-items: center; height: 34px; padding: 0 14px;
+    border: 1px solid var(--line); background: transparent; color: var(--ink);
+    font: 400 .9rem var(--sans); cursor: pointer; border-radius: 0;
+  }
+  .menu-open .menu-btn { border-color: var(--ink); }
+  .topbar nav .nav-links {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; background: var(--paper);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px 20px 12px;
+  }
+  .topbar nav.menu-open .nav-links { display: flex; }
+  .topbar nav .nav-links a { font-size: 1.05rem; font-weight: 400; padding: 13px 0; border-bottom: 1px solid var(--line); }
+  .topbar nav .nav-links a:last-child { border-bottom: 0; }
+  .topbar nav .nav-links a::after { display: none; }
+  .topbar nav .nav-links a[aria-current="page"] { color: var(--muted); }
+  .topbar .brand-name { display: inline; font-size: 1.05rem; }
+  .lang-menu summary { height: 34px; }
+  .simple-home { padding: 28px 22px 8px; }
+  .simple-home .s-name { font-size: 2.3rem; margin-bottom: 28px; }
+  .simple-home .s-photo { width: 78%; margin-bottom: 36px; }
+  .simple-home .s-intro p { font-size: 1.05rem; }
+  .simple-home .btns { margin-top: 26px; }
+  .simple-home .btn { padding: 11px 18px; font-size: .98rem; }
+  .simple-sec { padding: 56px 16px 0; }
+  .s-card .s-body { padding: 18px 20px 22px; }
+  .s-card .s-title { font-size: 1.18rem; }
+  .s-card .s-src, .s-card .s-dek { font-size: .92rem; }
+  .s-contact { padding: 56px 22px 16px; }
+  .s-contact p { font-size: 1.05rem; }
+  .foot-inner { flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  .foot-links { justify-content: center; gap: 10px 16px; }
+}

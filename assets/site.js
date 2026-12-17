@@ -19,6 +19,29 @@
     });
   });
 
+  /* Phone menu: tuck the page links behind a Menu button */
+  var nav = document.querySelector('.topbar nav');
+  if (nav && !nav.querySelector('.nav-links')) {
+    var links = Array.prototype.filter.call(nav.children, function (el) { return el.tagName === 'A'; });
+    if (links.length) {
+      var box = document.createElement('div');
+      box.className = 'nav-links'; box.id = 'nav-links';
+      nav.insertBefore(box, links[0]);
+      links.forEach(function (a) { box.appendChild(a); });
+      var mb = document.createElement('button');
+      mb.type = 'button'; mb.className = 'menu-btn';
+      mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-controls', 'nav-links');
+      var lang = document.documentElement.lang || '';
+      mb.textContent = lang === 'zh-Hans' ? '菜单' : (lang.indexOf('zh') === 0 ? '選單' : 'Menu');
+      nav.insertBefore(mb, box);
+      var setOpen = function (o) { nav.classList.toggle('menu-open', o); mb.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+      mb.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!nav.classList.contains('menu-open')); });
+      box.addEventListener('click', function () { setOpen(false); });
+      document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    }
+  }
+
   /* Sticky nav shrinks on scroll */
   var bar = document.querySelector('.topbar');
   if (bar) {
