@@ -994,8 +994,8 @@ h1, h2, h3 { font-weight: 500; letter-spacing: 0; }
 /* ---- Simple homepage ---- */
 .simple-home { max-width: 640px; margin: 0 auto; padding: 48px 24px 24px; }
 .simple-home .s-name { font-family: var(--serif); font-weight: 400; font-size: clamp(2.3rem, 6vw, 3rem); text-align: center; line-height: 1.1; margin: 0 0 36px; }
-.simple-home .s-photo { display: block; margin: 0 auto 44px; width: min(320px, 70%); }
-.simple-home .s-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.simple-home .s-photo { display: block; margin: 0 auto 44px; width: min(380px, 80%); }
+.simple-home .s-photo img { display: block; width: 100%; height: auto; }
 .simple-home .s-intro p { font-size: 1.12rem; font-weight: 300; line-height: 1.6; margin: 0 0 1.15em; }
 .simple-home .s-intro p.s-status { font-size: .95rem; color: var(--muted); }
 .simple-home .btns { margin: 32px 0 0; gap: 12px; }
