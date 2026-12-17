@@ -107,20 +107,33 @@
       out.appendChild(d);
       return d;
     }
+    var LANG = (document.documentElement.lang || 'en').toLowerCase();
+    var T = LANG === 'zh-hans' ? {
+      cap: '# 解锁成功！我和威斯敏斯特大学 Dragons 排球队。', alt: 'Eve 和威斯敏斯特大学 Dragons 排球队',
+      sorry: '# 抱歉，这个迷你控制台只能读取上面的 eve 字典，不能运行完整的 Python。输入 help()',
+      help: ['# 这是一个迷你控制台：它可以读取上面的 eve 字典。', '# 试试：eve["tools"]   eve.keys()   len(eve["tools"])   print(eve["name"])', '# 列表从索引 0 开始，所以 eve["stats"][0] 是第一项。', '# clear() 可以清空屏幕。']
+    } : LANG.indexOf('zh') === 0 ? {
+      cap: '# 解鎖成功！我和西敏大學 Dragons 排球隊。', alt: 'Eve 和西敏大學 Dragons 排球隊',
+      sorry: '# 抱歉，這個迷你控制台只能讀取上面的 eve 字典，不能執行完整的 Python。輸入 help()',
+      help: ['# 這是一個迷你控制台：它可以讀取上面的 eve 字典。', '# 試試：eve["tools"]   eve.keys()   len(eve["tools"])   print(eve["name"])', '# 列表由索引 0 開始，所以 eve["stats"][0] 是第一項。', '# clear() 可以清空畫面。']
+    } : {
+      cap: '# Unlocked! Me with the Westminster Dragons volleyball team.', alt: 'Eve with the Westminster Dragons volleyball team',
+      sorry: '# Sorry, this mini console can only read the eve dictionary, not run full Python. Type help()',
+      help: ['# This is a tiny console: it can read the eve dictionary above.', '# Try: eve["tools"]   eve.keys()   len(eve["tools"])   print(eve["name"])', '# Lists start at index 0, so eve["stats"][0] is the first stat.', '# clear() wipes the screen.']
+    };
+    var IMG = (document.querySelector('link[rel="stylesheet"][href*="assets/site.css"]') || {}).getAttribute ? document.querySelector('link[rel="stylesheet"][href*="assets/site.css"]').getAttribute('href').replace(/assets\/site\.css.*$/, '') : '';
     var won = false;
     function prize() {
       if (won) return; won = true;
       var f = document.createElement('figure');
       f.className = 'term-prize';
-      f.innerHTML = '<img src="images/grad-vb1.jpg" alt="Eve with the Westminster Dragons volleyball team" width="1000" height="1000"><figcaption># Unlocked! Me with the Westminster Dragons volleyball team.</figcaption>';
+      var im = document.createElement('img');
+      im.src = IMG + 'images/grad-vb1.jpg'; im.alt = T.alt; im.width = 1000; im.height = 1000;
+      var fc = document.createElement('figcaption'); fc.textContent = T.cap;
+      f.appendChild(im); f.appendChild(fc);
       out.appendChild(f);
     }
-    var HELP = [
-      '# This is a tiny console: it can read the eve dictionary above.',
-      '# Try: eve["tools"]   eve.keys()   len(eve["tools"])   print(eve["name"])',
-      '# Lists start at index 0, so eve["stats"][0] is the first stat.',
-      '# clear() wipes the screen.'
-    ];
+    var HELP = T.help;
     tin.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') return;
       e.preventDefault();
@@ -131,7 +144,7 @@
       if (src === 'clear()') { out.innerHTML = ''; won = false; return; }
       if (src === 'help()' || src === 'help') { HELP.forEach(function (h) { line(h, 'cm'); }); return; }
       if (/(^|[^=!<>])=($|[^=])/.test(src) || /^(import|def|for|while|if|class)\b/.test(src)) {
-        line("# Sorry, this mini console can only read the eve dictionary, not run full Python. Type help()", 'cm');
+        line(T.sorry, 'cm');
         return;
       }
       var isPrint = false, m = src.match(/^print\((.*)\)$/);
