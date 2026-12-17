@@ -25,9 +25,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@300;400;500;600&amp;family=Jost:ital,wght@0,300..800;1,300..600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261217e">
+<link rel="stylesheet" href="assets/site.css?v=20261217f">
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
-<script src="assets/site.js?v=20261217e" defer></script>
+<script src="assets/site.js?v=20261217f" defer></script>
 </head>
 <body id="top">
 <div class="page-loader" aria-hidden="true"></div>
@@ -73,23 +73,27 @@
 </ul>
 </section>
 <section class="hp-sec">
-<h2>About me, in code <small>print(eve)</small></h2>
-<div class="term" aria-label="My CV details written as code">
+<h2>About me, in code <small>Python</small></h2>
+<div class="term" aria-label="My CV details written as Python">
 <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="ln cmd">&gt;&gt;&gt; <b>print(eve)</b></div>
-<div class="ln"><span class="k">name</span><span class="s">"Eve Smith"</span></div>
-<div class="ln"><span class="k p">degree</span><span class="v">BSc Cognitive and Clinical Neuroscience, 2:1 (2026)</span></div>
-<div class="ln"><span class="k b">university</span><span class="v">University of Westminster, BPS-accredited</span></div>
-<div class="ln"><span class="k g">interests</span><span class="v">trust in AI · decision-making · clinical research</span></div>
-<div class="ln"><span class="k">research</span><span class="v">experimental design · survey design · ethics and preregistration</span></div>
-<div class="ln"><span class="k p">tools</span><span class="v">Python · R · SPSS · Jamovi · Gorilla</span></div>
-<div class="ln"><span class="k b">stats</span><span class="v">ANOVA · regression · GEE</span></div>
-<div class="ln"><span class="k g">languages</span><span class="v">English (native) · Mandarin (HSK 2)</span></div>
-<div class="ln"><span class="k">open_to</span><span class="s">["research", "clinical research", "data"]</span></div>
-<div class="ln"><span class="k p">based_in</span><span class="s">"East London"</span></div>
-<div class="gap"></div>
-<div class="ln cmd">&gt;&gt;&gt; <span class="cursor" aria-hidden="true"></span></div>
-<div class="term-cmds"><a href="cv.html">eve.cv()</a><a href="#board">eve.research()</a><a href="mailto:miss.e.smith2004@gmail.com">eve.email()</a></div>
+<div class="code">
+<div class="ln"><span class="pr">&gt;&gt;&gt;</span> eve <span class="op">=</span> {</div>
+<div class="ln"><span class="pr">...</span>     <span class="k">"name"</span><span class="op">:</span> <span class="s">"Eve Smith"</span>,</div>
+<div class="ln"><span class="pr">...</span>     <span class="k">"degree"</span><span class="op">:</span> <span class="s">"BSc Cognitive and Clinical Neuroscience, 2:1 (2026)"</span>,</div>
+<div class="ln"><span class="pr">...</span>     <span class="k">"university"</span><span class="op">:</span> <span class="s">"University of Westminster (BPS-accredited)"</span>,</div>
+<div class="ln"><span class="pr">...</span>     <span class="k">"interests"</span><span class="op">:</span> [<span class="s">"trust in AI"</span>, <span class="s">"decision-making"</span>, <span class="s">"clinical research"</span>],</div>
+<div class="ln"><span class="pr">...</span>     <span class="k">"methods"</span><span class="op">:</span> [<span class="s">"experimental design"</span>, <span class="s">"survey design"</span>, <span class="s">"ethics and preregistration"</span>],</div>
+<div class="ln"><span class="pr">...</span>     <span class="k">"tools"</span><span class="op">:</span> [<span class="s">"Python"</span>, <span class="s">"R"</span>, <span class="s">"SPSS"</span>, <span class="s">"Jamovi"</span>, <span class="s">"Gorilla"</span>],</div>
+<div class="ln"><span class="pr">...</span>     <span class="k">"stats"</span><span class="op">:</span> [<span class="s">"ANOVA"</span>, <span class="s">"regression"</span>, <span class="s">"GEE"</span>],</div>
+<div class="ln"><span class="pr">...</span>     <span class="k">"languages"</span><span class="op">:</span> {<span class="s">"English"</span>: <span class="s">"native"</span>, <span class="s">"Mandarin"</span>: <span class="s">"HSK 2"</span>},</div>
+<div class="ln"><span class="pr">...</span>     <span class="k">"open_to"</span><span class="op">:</span> [<span class="s">"research"</span>, <span class="s">"clinical research"</span>, <span class="s">"data"</span>],</div>
+<div class="ln"><span class="pr">...</span>     <span class="k">"based_in"</span><span class="op">:</span> <span class="s">"East London"</span>,</div>
+<div class="ln"><span class="pr">...</span> }</div>
+<div class="ln"><span class="pr">&gt;&gt;&gt;</span> eve[<span class="k">"open_to"</span>]</div>
+<div class="ln out">['research', 'clinical research', 'data']</div>
+<div class="ln"><span class="pr">&gt;&gt;&gt;</span> <span class="cursor" aria-hidden="true"></span></div>
+</div>
+<div class="term-cmds"><a href="cv.html"># view my CV</a><a href="#board"># see my research</a><a href="mailto:miss.e.smith2004@gmail.com"># email me</a></div>
 </div>
 </section>
 <section class="hp-sec hp-about">
