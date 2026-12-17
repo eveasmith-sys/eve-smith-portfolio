@@ -1023,3 +1023,42 @@ h1, h2, h3 { font-weight: 500; letter-spacing: 0; }
   .simple-sec { padding-top: 56px; }
 }
 .simple-home .s-intro p, .s-contact p { hyphens: manual; -webkit-hyphens: manual; }
+
+/* ---- Phone layout for the simple theme ---- */
+@media (max-width: 720px) {
+  /* No menu on phones: the page links live in the Links list at the bottom */
+  .topbar nav > a { display: none; }
+  .topbar nav { gap: 6px; }
+  .topbar .brand-name { display: inline; font-size: 1.05rem; }
+  .simple-home { padding: 28px 22px 8px; }
+  .simple-home .s-name { font-size: 2.3rem; margin-bottom: 28px; }
+  .simple-home .s-photo { width: 78%; margin-bottom: 36px; }
+  .simple-home .s-intro p { font-size: 1.05rem; }
+  .simple-home .btns { margin-top: 26px; }
+  .simple-home .btn { padding: 11px 18px; font-size: .98rem; }
+  .simple-sec { padding: 56px 16px 0; }
+  .s-card .s-body { padding: 16px 18px 20px; }
+  .s-card .s-title { font-size: 1.15rem; }
+  .s-card .s-src, .s-card .s-dek { font-size: .92rem; }
+  .s-contact, .s-links { padding-left: 22px; padding-right: 22px; }
+  .s-contact { padding-top: 56px; }
+  .s-contact p { font-size: 1.05rem; }
+  .foot-inner { flex-direction: column; align-items: center; text-align: center; gap: 14px; }
+  .foot-links { justify-content: center; gap: 10px 16px; }
+}
+/* Cards: one calm column with short banner pictures */
+.simple-sec { max-width: 720px; }
+.s-cards { grid-template-columns: 1fr; gap: 18px; }
+.s-card .s-img { aspect-ratio: 16 / 5; }
+.s-card .s-img.doc img { object-position: center 12%; }
+/* Links: plain headed lists, like a contents page */
+.s-links { max-width: 640px; margin: 0 auto; padding: 64px 24px 16px; }
+.s-links h3 { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; margin: 0 0 12px; }
+.s-links ul { margin: 0 0 30px; padding-left: 20px; list-style: disc; }
+.s-links li { margin: 0 0 6px; font-weight: 300; line-height: 1.5; }
+.s-links li::marker { color: var(--muted); }
+.s-links a { color: var(--muted); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.s-links a:hover { color: var(--ink); }
+.s-links .s-note { color: var(--muted); }
+.s-card .s-img:not(.doc):not(.contain) img { object-position: center 38%; }
+.s-links { padding-top: 24px; }
