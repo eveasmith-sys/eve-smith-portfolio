@@ -19,6 +19,19 @@
     });
   });
 
+  /* Type out the print(eve) code card, one line at a time, when it scrolls into view */
+  var term = document.querySelector('.term');
+  if (term && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var lines = term.querySelectorAll('.ln');
+    term.classList.add('typing');
+    var tio = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      tio.disconnect();
+      lines.forEach(function (l, i) { setTimeout(function () { l.classList.add('shown'); }, 180 + i * 140); });
+    }, { threshold: 0.25 });
+    tio.observe(term);
+  }
+
   /* Sticky nav shrinks on scroll */
   var bar = document.querySelector('.topbar');
   if (bar) {

@@ -1132,3 +1132,30 @@ h1, h2, h3 { font-weight: 500; letter-spacing: -0.01em; }
   .hp-row { padding: 16px 18px 18px; }
   .hp-row-top { flex-direction: column; gap: 2px; }
 }
+
+/* ---- "print(eve)" code card: CV details as a tiny terminal ---- */
+.term { background: #1d2132; color: #e9e6dc; border-radius: var(--r); padding: 22px 24px 20px; font-family: var(--mono); font-size: .86rem; line-height: 1.75; overflow-x: auto; }
+.term-bar { display: flex; gap: 7px; margin: 0 0 16px; }
+.term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3f55; }
+.term .ln { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 12px; }
+.term .ln.cmd { display: block; color: #9aa0b8; }
+.term .ln.cmd b { color: #e9e6dc; font-weight: 400; }
+.term .k { color: #f2c66d; }
+.term .k.p { color: #ef8fb1; }
+.term .k.b { color: #8fb4ef; }
+.term .k.g { color: #9bd49b; }
+.term .v { color: #e9e6dc; }
+.term .s { color: #b9c48a; }
+.term .gap { height: 10px; }
+.term-cmds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.term-cmds a { font-family: var(--mono); font-size: .8rem; color: #e9e6dc; border: 1px solid #3a3f55; border-radius: 6px; padding: 5px 10px; }
+.term-cmds a:hover { border-color: #e9e6dc; }
+.term .cursor { display: inline-block; width: .6em; height: 1.05em; background: #e9e6dc; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.js .term.typing .ln { visibility: hidden; }
+.js .term.typing .ln.shown { visibility: visible; }
+@media (max-width: 720px) {
+  .term { padding: 18px 16px 16px; font-size: .78rem; }
+  .term .ln { grid-template-columns: 1fr; gap: 0; margin-bottom: 6px; }
+  .term .ln.cmd { margin-bottom: 4px; }
+}
