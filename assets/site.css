@@ -937,3 +937,89 @@ a:hover > .monogram .m-ring { stroke: var(--coral); }
 .deck.is-full .deck-btn { background: #1e2023; color: #fff; border-color: rgba(255,255,255,.25); }
 .deck.is-full .deck-count, .deck.is-full .deck-count b { color: #fff; }
 html.deck-open { overflow: hidden; }
+
+/* ==========================================================
+   Simple theme (Dec 2026): white page, soft geometric headings,
+   plain grey links, thin borders. Overrides the tokens above.
+   ========================================================== */
+:root {
+  --paper: #ffffff;
+  --paper-2: #f4f4f3;
+  --card: #ffffff;
+  --ink: #232323;
+  --muted: #6e6e6e;
+  --line: #dcdcdc;
+  --teal: #3a3a3a;
+  --teal-soft: #f1f1f0;
+  --coral: #8a8a8a;
+  --coral-ink: #111111;
+  --coral-soft: #f1f1f0;
+  --on-teal: #ffffff;
+  --shadow: none;
+  --r: 0px;
+  --r-sm: 0px;
+  --grade: none;
+  --serif: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+  --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+:root[data-theme="dark"] {
+  --paper: #141414; --paper-2: #1d1d1d; --card: #181818;
+  --ink: #e9e9e9; --muted: #a2a2a2; --line: #333333;
+  --teal: #d6d6d6; --teal-soft: #222222; --coral: #9a9a9a; --coral-ink: #ffffff;
+  --coral-soft: #222222; --on-teal: #141414; --shadow: none; --grade: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141414; --paper-2: #1d1d1d; --card: #181818;
+    --ink: #e9e9e9; --muted: #a2a2a2; --line: #333333;
+    --teal: #d6d6d6; --teal-soft: #222222; --coral: #9a9a9a; --coral-ink: #ffffff;
+    --coral-soft: #222222; --on-teal: #141414; --shadow: none; --grade: none;
+  }
+}
+::selection { background: var(--ink); color: var(--paper); }
+h1, h2, h3 { font-weight: 500; letter-spacing: 0; }
+.prose a, a.ulink {
+  color: var(--muted); background: none; padding-bottom: 0;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.prose a:hover, a.ulink:hover, .prose a:focus-visible, a.ulink:focus-visible { color: var(--ink); }
+.btn, .links a { border-radius: 0; border: 1px solid var(--line); background: transparent; color: var(--muted); font-weight: 400; box-shadow: none; }
+.btn:hover, .links a:hover { background: transparent; color: var(--ink); border-color: var(--ink); transform: none; }
+.btn.primary, .links a.primary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.primary:hover, .links a.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.kicker, .eyebrow, .label, .sec-num { letter-spacing: .08em; font-weight: 500; color: var(--muted); }
+.topbar nav a::after { background: var(--ink); }
+.status i { background: var(--muted); }
+
+/* ---- Simple homepage ---- */
+.simple-home { max-width: 640px; margin: 0 auto; padding: 48px 24px 24px; }
+.simple-home .s-name { font-family: var(--serif); font-weight: 400; font-size: clamp(2.3rem, 6vw, 3rem); text-align: center; line-height: 1.1; margin: 0 0 36px; }
+.simple-home .s-photo { display: block; margin: 0 auto 44px; width: min(380px, 80%); }
+.simple-home .s-photo img { display: block; width: 100%; height: auto; }
+.simple-home .s-intro p { font-size: 1.12rem; font-weight: 300; line-height: 1.6; margin: 0 0 1.15em; }
+.simple-home .s-intro p.s-status { font-size: .95rem; color: var(--muted); }
+.simple-home .btns { margin: 32px 0 0; gap: 12px; }
+.simple-home .btn { padding: 12px 22px; font-size: 1rem; }
+.simple-sec { max-width: 980px; margin: 0 auto; padding: 72px 24px 0; }
+.simple-sec > h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2rem); text-align: center; margin: 0 0 32px; }
+.s-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.s-cards li { margin: 0; }
+.s-card { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); color: var(--ink); transition: border-color .2s; }
+.s-card:hover { border-color: var(--muted); }
+.s-card .s-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--paper-2); border-bottom: 1px solid var(--line); }
+.s-card .s-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.s-card .s-img.contain img { object-fit: contain; }
+.s-card .s-img.doc img { object-fit: cover; object-position: top center; }
+.s-card .s-body { display: block; padding: 22px 26px 26px; }
+.s-card .s-title { display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 500; line-height: 1.25; margin: 0 0 6px; }
+.s-card .s-src { display: block; color: var(--muted); font-size: .95rem; margin: 0 0 14px; }
+.s-card .s-dek { display: block; color: var(--muted); font-size: .95rem; font-weight: 300; line-height: 1.6; }
+.s-contact { max-width: 640px; margin: 0 auto; padding: 72px 24px 24px; }
+.s-contact h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2rem); text-align: center; margin: 0 0 24px; }
+.s-contact p { font-size: 1.08rem; font-weight: 300; line-height: 1.6; }
+@media (max-width: 720px) {
+  .simple-home { padding-top: 32px; }
+  .s-cards { grid-template-columns: 1fr; gap: 20px; }
+  .simple-sec { padding-top: 56px; }
+}
+.simple-home .s-intro p, .s-contact p { hyphens: manual; -webkit-hyphens: manual; }
