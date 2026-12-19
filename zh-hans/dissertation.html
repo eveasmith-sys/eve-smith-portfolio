@@ -25,9 +25,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&amp;family=Inter:wght@300;400;500;600&amp;family=Jost:ital,wght@0,300..800;1,300..600&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css?v=20261217m">
+<link rel="stylesheet" href="../assets/site.css?v=20261219b">
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})();</script>
-<script src="../assets/site.js?v=20261217m" defer></script>
+<script src="../assets/site.js?v=20261219b" defer></script>
 </head>
 <body id="top">
 <div class="page-loader" aria-hidden="true"></div>
@@ -110,15 +110,15 @@
     <div class="case-body prose">
       <h2 class="reveal">我的发现</h2>
       <ul class="reveal">
-        <li><strong>标签的影响不大。</strong>获得人工智能建议的人，并没有比获得人类建议的人表现出显著更多的自动化偏误，因此我的主要假设不成立。</li>
+        <li><strong>标签没有带来可靠的差异。</strong>获得人工智能建议的人，并没有比获得人类建议的人显著更倾向跟从错误建议，因此我的主要假设不成立。不过置信区间很宽（比值比 1.84，95% 置信区间 0.62–5.45），以这样的样本规模，无法排除存在效应的可能。</li>
         <li><strong>难度才是关键。</strong>面对较困难的图像时，人们显著更可能跟从建议，包括错误的建议。</li>
         <li><strong>信心影响依赖程度。</strong>当人们不太肯定时，会更依赖建议；当他们有信心时，则会坚持自己的判断。</li>
-        <li><strong>整体而言建议是有帮助的。</strong>获得建议后，各组的准确率都有所提升，而有益的跟从建议比有害的更为常见。</li>
+        <li><strong>整体而言建议是有帮助的。</strong>获得建议后，两个有建议的组别准确率都有所提升，而有益的跟从建议比有害的更为常见。</li>
       </ul>
-      <blockquote class="pullquote reveal">人们似乎是在判断建议本身，而不是因为它的来源而信任或不信任它。<cite>主要结论</cite></blockquote>
+      <blockquote class="pullquote reveal">人们似乎较著重判断建议本身，而非它的来源，但仍需要更大规模的研究才能确定。<cite>主要结论</cite></blockquote>
       <p class="reveal">简单来说，自动化偏误的风险主要来自不确定性。</p>
 <figure class="chart reveal" aria-labelledby="c1t">
-  <figcaption id="c1t"><strong>获得建议前后的准确率</strong><span>各组答对图像的平均比例</span></figcaption>
+  <figcaption id="c1t"><strong>获得建议前后的准确率</strong><span>各组答对图像的平均比例。坐标轴由 70% 开始，以便看清差异。</span></figcaption>
   <div class="legend"><span><i class="dot before"></i>建议前</span><span><i class="dot after"></i>建议后</span></div>
   <div class="plot">
     <div class="row">
