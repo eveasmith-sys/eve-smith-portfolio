@@ -1236,3 +1236,22 @@ h1 em, h2 em, h3 em, .cv-hero h1 em, .case-hero h1 em, .sec-head h2 em { font-st
 /* Personal intro under the name (19 Dec) */
 .hp-hero.hp-simple .hp-role { margin: 0 auto 10px; color: var(--ink); font-weight: 500; max-width: 36rem; }
 .hp-hero.hp-simple .hp-bio { margin: 0 auto 22px; max-width: 32rem; font-size: .95rem; line-height: 1.6; color: var(--muted); }
+
+/* Employer review (19 Dec): looking-for line, work vs news split, skills at a glance */
+.hp-hero.hp-simple .hp-seeking { margin: -10px auto 22px; max-width: 34rem; font-size: .85rem; color: var(--ink); }
+.rep-split { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 22px; align-items: start; }
+.hp-reports.hp-reports-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hp-reports.hp-reports-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hp-skills { margin: 28px 0 0; padding: 0; display: grid; gap: 10px; max-width: 60ch; border-top: 1px solid var(--line); padding-top: 20px; }
+.hp-skills > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px; }
+.hp-skills dt { font-family: var(--mono); font-size: .72rem; color: var(--muted); padding-top: 3px; }
+.hp-skills dd { margin: 0; font-size: .92rem; line-height: 1.55; }
+:lang(zh) .hp-skills dt { font-family: var(--sans); font-size: .82rem; }
+@media (max-width: 1000px) {
+  .rep-split { grid-template-columns: 1fr; gap: 40px; }
+  .hp-reports.hp-reports-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .hp-reports.hp-reports-3, .hp-reports.hp-reports-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hp-skills > div { grid-template-columns: 1fr; gap: 2px; }
+}
